@@ -56,7 +56,7 @@ preliminary national standards (ПНСТ) on state machine programming — [PNST
 
 The HSM language has three key elements — states, events, and actions. They appear in
 *every* program, no matter what you are programming: a door with an intercom, a game
-character, or an elevator. These elements can be compared to kitchen utensils — they have a
+character, or an elevator. These elements can be compared to kitchenware — they have a
 certain function and appearance, but each programmer fills them with their own
 ingredients. Let's look at each element in more detail.
 
