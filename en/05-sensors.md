@@ -4,7 +4,7 @@
 
 # 5. Control with sensors: analog and digital ports
 
-Now that we have learned the basics of HSM and simple Arduino programs, we are ready to
+Now when we have learned the basics of HSM and simple Arduino programs, we are ready to
 move on! This lesson opens the second part of our course, devoted to deeper and more
 applied programming of the Arduino microcontroller: working with external sensors, learning
 the basics of the C++ language, connecting a relay and a servo. With enough practice, you
