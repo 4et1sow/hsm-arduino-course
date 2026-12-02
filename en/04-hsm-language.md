@@ -198,9 +198,9 @@ A short commentary on the diagram:
 |----|----|
 | `Waiting for start` | An empty state for waiting. As soon as the start button is pressed, the 3-minute timer starts and the machine moves to the next state, `Game`. |
 | `Game` | The parent state that contains three child states: `Waiting for capture`, `Reds`, and `Greens`.<br>When the game session time is over, the machine moves to the choice pseudostate in the `Results` state. |
-| `Waiting for capture` | The game starts in this state, because neither team holds the flag yet.<br>The machine leaves the state when one of the teams presses its button for the first time. |
-| `Reds` | On entry to the state, the red lamp turns on. Once a second, the red counter is updated by adding one.<br>The machine leaves the state if the green team presses its button. |
-| `Greens` | On entry to the state, the green lamp turns on and the red one turns off. Once a second, the green counter is updated by adding one.<br>The machine leaves the state if the red team presses its button. |
+| `Waiting for capture` | The game starts in this state, because neither team holds the flag yet.<br>The transition out of the state occurs if one of the teams presses its button for the first time. |
+| `Reds` | On entry to the state, the red lamp turns on. Once a second, the red counter is updated by adding one.<br>The transition out of the state occurs if the green team presses its button. |
+| `Greens` | On entry to the state, the green lamp turns on and the red one turns off. Once a second, the green counter is updated by adding one.<br>The transition out of the state occurs if the red team presses its button. |
 | `Results` | The machine enters the state when the timer expires. The state contains a choice pseudostate that compares the counter values of the two teams. |
 | `Reds won` | If the red counter is greater than the green counter, the machine moves to this state. On entry, the red lamp blinks. |
 | `Greens won` | If the green counter is greater than the red counter, the machine moves to this state. On entry, the green lamp blinks. |
