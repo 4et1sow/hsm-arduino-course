@@ -4,7 +4,7 @@
 
 # 2. State machines for controlling a traffic light on Arduino
 
-This lesson will teach you to talk to devices in the way that suits them best — through a
+This lesson will teach you to communicate with devices in the way that suits them best — through a
 control program. And although there are many approaches and programming languages, a
 real programmer can always tell them apart and choose the one that best fits each
 particular system.
