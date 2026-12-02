@@ -172,7 +172,7 @@ Let's try to program such a winner detector:
 
 > **Capture the Flag**
 >
-> Think out a program for a winner detector of the game Capture the Flag that makes the
+> Design a program for a winner detector of the game Capture the Flag that makes the
 > system work as follows:
 >
 > - counts the time of the game session (3 minutes by default);
