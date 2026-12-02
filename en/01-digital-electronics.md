@@ -95,8 +95,7 @@ a breadboard. The figure shows a simple electrical circuit:
 
 ![Electrical circuit with an LED](images/circuit-led.png)
 
-In the circuit, the LED is connected to a power source (a 9 V "Krona" battery, the
-Russian name of the PP3 type) through a button and a resistor (1 kΩ), which is needed to
+In the circuit, the LED is connected to a power source (a 9 V Krona battery (the Russian name for the PP3 type)) through a button and a resistor (1 kΩ), which is needed to
 limit the current flowing through the LED. When the button is pressed, the circuit closes,
 current flows through it, and the LED lights up.
 
