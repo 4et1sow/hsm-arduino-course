@@ -40,10 +40,10 @@ written.
 > 3.  Carefully pour in the eggs and salt them.
 > 4.  Fry over medium heat for 2–3 minutes until the egg white sets.
 >
-> a robot cannot cope with this clear sequence of actions. This sequence hides a lot of things that
+> A robot cannot cope with this seemingly clear sequence of actions. It hides a lot of things that
 > are not clear at all:
 >
-> - What does "get ready" mean? Get ready where? In what?
+> - What does "get ready" mean? Get ready where? In what container?
 > - How much is "salt to taste" or "a piece of butter"?
 > - How do you heat the pan? Where do you grease it with butter?
 > - Where do you pour the eggs? How do you do that if they are in their shells?
