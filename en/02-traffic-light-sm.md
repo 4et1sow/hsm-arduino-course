@@ -11,7 +11,7 @@ particular system.
 
 ## Theoretical part
 
-If you want to dive into programming the Arduino controller with state machines and take
+To dive into programming the Arduino controller with state machines and take
 the lesson online, you can study just the theoretical part of the lesson.
 
 ### 2.1. Control programs
