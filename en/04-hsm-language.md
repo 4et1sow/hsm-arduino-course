@@ -42,7 +42,7 @@ because of an event. For example, on exit from "Grilling" the grilling timer is 
 
 Note that in state machine diagrams **entry and exit are not events**, but special
 technical notations that let us perform actions when the states switch. An entry or exit
-action may consist of several commands executed one after another.
+behavior may consist of several commands executed one after another.
 
 Besides entry and exit, actions can also follow events — on transitions and inside states.
 Then the actions are written after the event name and the slash character. Let's look at
