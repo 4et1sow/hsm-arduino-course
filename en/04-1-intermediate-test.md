@@ -35,7 +35,7 @@ What does the abbreviation HSM stand for?
 
 - Highway Synchrostructure Mapping
 - Hardware Switching Module
-- (Extended) Hierarchical State Machine Programming
+- Hierarchical State Machine Programming
 - Hosted Scalable Middleware
 
 ## Question 5
@@ -54,5 +54,5 @@ Which elements do NOT belong to HSM:
 1. **Mars rover** and **elevator**
 2. **8**
 3. **external and internal**
-4. **(Extended) Hierarchical State Machine Programming**
+4. **Hierarchical State Machine Programming**
 5. **Loop**, **Conditional statement**, **Class**
