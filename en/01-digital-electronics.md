@@ -395,4 +395,4 @@ develop our own programs as state machine diagrams.
 - The module ["From programming to
   cyber-physics"](https://tutor.lektorium.tv/programmirovanie-avtonomnyh-sistem/ot-programmirovaniya-v-igre)
   of the online course "Programming autonomous systems using the game 'Berloga: Apiary
-  Defence'" (in Russian)
+  Defense'" (in Russian)
