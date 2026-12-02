@@ -6,7 +6,7 @@
 
 Course authors: Anita Khodova, Alexey Fedoseev, and Gleb Chekmarev
 
-This mini-course is an introduction to programming autonomous digital devices in the visual HSM
+This mini-course is an introduction to programming autonomous digital devices in the HSM visual
 language and in C++. Eight lessons lie ahead:
 
 1.  [Introduction to digital electronics and microcontrollers](01-digital-electronics.md)
