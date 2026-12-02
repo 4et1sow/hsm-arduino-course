@@ -169,6 +169,8 @@ Controlling a smart lamp may look like this:
 
 ![Controlling a smart lamp](images/smartlamp-control.png)
 
+*Labels: Цвета — Colors; Огненный — Fiery; Тёплый свет — Warm light; Мягкий свет — Soft light; Белый свет — White light; Дневной свет — Daylight; Холодный свет — Cool light; Туманный — Misty; Небесный — Heavenly; Красный — Red; Коралловый — Coral; Оранжевый — Orange; Жёлтый — Yellow; Салатовый — Lime; Зелёный — Green; Изумрудный — Emerald; Бирюзовый — Turquoise; Лампочка — Lamp; Пульт — Remote; Голосовые команды — Voice commands; Включено — On; Цвет — Color; Яркость — Brightness.*
+
 The diagram for the smart lamp:
 
 ![State machine diagram for the smart lamp](diagrams/3/smart-lamp.svg)
