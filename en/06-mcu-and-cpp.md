@@ -70,7 +70,7 @@ programmer:
 > Arduino Uno controller?
 
 The structure of the controller looks complicated at first glance, but the controller works
-in a rather primitive way. If we look inside the central processor, we will see that at each
+in a rather simple way. If we look inside the central processor, we will see that at each
 moment of time (in electronics this is called a *clock cycle*; cycles follow each other at the
 clock frequency, see above) the next instruction, called *machine code*, is fed to the input
 of the central processor and decoded. The individual 0s and 1s of this code trigger various
@@ -87,7 +87,7 @@ operation:
 So a controller is just a complex state machine that receives instruction codes as input;
 like events in HSM, these codes may or may not change the current state of the controller.
 
-Programmers find it inconvenient to work with machine codes, so programming languages were
+Programmers find it inconvenient to work with a machine code itself, so programming languages were
 invented. The most primitive languages, assembly languages, are simply letter notations for
 machine codes:
 
@@ -95,16 +95,22 @@ machine codes:
 
 On the left is a sequence of machine instructions with operands, and on the right is their
 machine code in hexadecimal notation. In AVR most instructions take 2 bytes (some take 4
-bytes). By the way, if you want to learn assembly programming, we recommend the wonderful game
+bytes). By the way, if you want to learn how to programming in assembly, we recommend the wonderful game
 ["Human Resource Machine"](https://tomorrowcorporation.com/humanresourcemachine), available on
 Steam.
 
-Writing programs in assembly is slow and hard. Every action in a program has to be broken
+Writing programs in assembly language is slow and hard. Every action in a program has to be broken
 down into elementary instructions such as `MOV` ("put a number into a memory cell"), `JMP`
 ("jump to the given address"), and so on. That is why programmers started to use high-level
+<<<<<<< HEAD
+languages, that  let them pay more attention to the program logic, and later  moved on to
+visual languages in which code is generated from diagrams. Next we will get to know the most
+popular languages for programming controllers — C and C++.
+=======
 languages, which let them pay more attention to the program logic, and then moved on to
 visual languages, in which code is generated from diagrams. Next we will get to know the most
 popular languages for programming controllers — C and C++.
+>>>>>>> 28eb4a9da31fe3963be029e6251135953f912e2a
 
 ### 6.2. High-level programming languages. The C programming language
 
@@ -122,15 +128,15 @@ int main()
 }
 ```
 
-The C language was created in the second half of the 20th century for programming computers
-built on different central processors and architectures. The idea of the language was that
+The C language was created in the early 1970s for programming computers
+built on different processors and architectures. The idea of the language was that
 you could write a program once and then reuse it without changes on many computers with
-different architectures and, accordingly, different machine codes. So once you have written C
+different architectures and therefore different machine codes. So once you have written C
 code for Arduino, you can use the same program no matter which controller is on your board.
 Many programs and operating systems have been written in C, the best known of them being UNIX
 and GNU/Linux. Anyone can study the C source code of GNU/Linux.
 
-Making programs portable requires a special way of working: writing a program in C involves
+Making portable programs requires a special way of working: writing a program in C involves
 several stages.
 
 ![Stages of turning a program from source code into an executable file](images/compilation.svg)
