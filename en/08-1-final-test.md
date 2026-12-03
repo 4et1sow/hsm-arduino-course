@@ -60,9 +60,10 @@ Select which of the diagrams below are state machine diagrams:
 3.  ![Diagram 3](images/final-test-3.png)
 4.  ![Diagram 4](images/final-test-4.png)
 5.  ![Diagram 5](images/final-test-5.png)
-6.  ![Diagram 6](images/final-test-6.jpg)
 
 *Diagram 5: screenshot of the Scratch visual programming environment (interface in Russian).*
+
+6.  ![Diagram 6](images/final-test-6.jpg)
 
 *Labels in diagram 6: ОЖИДАНИЕ — WAITING; ДВИЖЕНИЕ — MOVING; ВВЕРХ — UP; ВНИЗ — DOWN;
 ВХОД-ВЫХОД — BOARDING (lit. "in–out"); полож — pos (position); цель — target; этаж —
