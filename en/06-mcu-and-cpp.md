@@ -87,7 +87,7 @@ operation:
 So a controller is just a complex state machine that receives instruction codes as input;
 like events in HSM, these codes may or may not change the current state of the controller.
 
-Programmers find it inconvenient to work with a machine code itself, so programming languages were
+Programmers find it inconvenient to work with a machine codes, so programming languages were
 invented. The most primitive languages, assembly languages, are simply letter notations for
 machine codes:
 
@@ -95,7 +95,7 @@ machine codes:
 
 On the left is a sequence of machine instructions with operands, and on the right is their
 machine code in hexadecimal notation. In AVR most instructions take 2 bytes (some take 4
-bytes). By the way, if you want to learn how to programming in assembly, we recommend the wonderful game
+bytes). By the way, if you want to learn assembly programming, we recommend the wonderful game
 ["Human Resource Machine"](https://tomorrowcorporation.com/humanresourcemachine), available on
 Steam.
 
@@ -458,7 +458,7 @@ $ gcc -Wall -o cleverfarm cleverfarm.c -lm
 
 The `gcc` command runs the GNU C Compiler — probably the most widely used C compiler in the
 world today, part of the GNU free software collection and of the GNU/Linux operating system.
-Several arguments  are passed to the command:
+Several arguments are passed to the command:
 
 - `-Wall` tells the compiler to check the code more thoroughly and to print warnings about
   possible errors and incorrect code;
