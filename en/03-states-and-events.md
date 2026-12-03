@@ -97,7 +97,7 @@ Note that the robot is always in a single, definite state. This is one of the mo
 important rules of the state machine language: **at any moment, the system is in only one
 state at each level of the hierarchy.**
 
-> **Interactive:** Watch [a clip from the cartoon "Nu,
+> **Try it yourself:** Watch [a clip from the cartoon "Nu,
 > Pogodi!"](https://disk.360.yandex.ru/i/FxUp524Nxu9-9g) (in Russian; "Well, Just You
 > Wait!", a classic Soviet cartoon about a Wolf and a Hare) and write down all the states
 > the Hare's red robot was in.
@@ -180,7 +180,7 @@ next to the entry and exit actions. In the text form of a diagram, internal tran
 are written as a name followed by a slash (`/`); the arguments of the corresponding event,
 if any, can be given in parentheses.
 
-> **Interactive:**
+> **Try it yourself:**
 >
 > 1.  Look at the diagram and guess which events should be on the transitions:
 >
