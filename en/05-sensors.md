@@ -464,11 +464,17 @@ Controlling the shift register:
 
 ![Adding the shift action](images/cybide-shiftreg-add-action-2.png)
 
+*Labels: Выберите действие — Choose action; Сдвиговый регистр — Shift register; Сдвиг — Shift; Параметры — Parameters; Байт — Byte; Битовое поле — Bit field; Результат — Result; Закрыть — Close; Сохранить — Save.*
+
 Shifting the value of the bit field:
 
 ![Adding an action for the bit field](images/cybide-bitshift-add-action.png)
 
+*Labels: Выберите действие — Choose action; Битовое поле — Bit field; Битовый сдвиг влево — Bitwise shift left; Параметры — Parameters; Сдвиг — Shift; Закрыть — Close; Сохранить — Save.*
+
 ![Adding a guard condition on the transition](images/cybide-bitshift-guard.png)
+
+*Labels: Редактор события: — Event editor:; Когда — When; Битовое поле сдвинут — Bit field shifted; Вызов — Call; Если — If; Убрать условие — Remove condition; Битовое поле — Bit field; Результат — Result; Делай — Do; Битовое поле.Установить(1) — Bit field.Set(1); Закрыть — Close; Сохранить — Save.*
 
 The state at this point:
 
@@ -539,9 +545,13 @@ Adding the action that writes to the serial port:
 
 ![Writing to the serial port](images/cybide-shiftreg-add-log-action.png)
 
+*Labels: Редактор события: — Event editor:; Когда — When; Цифровой ввод — Digital input; Изменение — Change; Если — If; Добавить условие — Add condition; Делай — Do; QHsmSerial.Вывод с переносом(...) — QHsmSerial.Print with newline(...); Закрыть — Close; Сохранить — Save.*
+
 The parameter of the write action that prints the variable:
 
 ![Printing the value of the variable to the port](images/cybide-shiftreg-serial-param.png)
+
+*Labels: Выберите действие — Choose action; Вывод с переносом — Print with newline; Параметры — Parameters; Данные — Data; Цифровой ввод — Digital input; Напряжение — Voltage; Закрыть — Close; Сохранить — Save.*
 
 In the parent state `Switching with filter`, on the `Change` event (*Изменение*) of the
 `Digital input` component, add:
