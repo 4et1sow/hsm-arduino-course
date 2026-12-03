@@ -96,7 +96,7 @@ Identify the errors made when creating this state machine diagram:
   - the diagram has no initial pseudostate;
   - the composite state with the choice has no initial pseudostate;
   - wrong shape of the choice pseudostate (it must be a diamond);
-  - there is no incoming transition to the choice pseudostate;
+  - no incoming transition to the choice pseudostate;
   - the transitions leaving the choice pseudostate must have guard conditions;
   - a conflict between two transitions on the `NUMBER_NOT_IN_DB` event: the transition is
     ambiguous;
