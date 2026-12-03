@@ -574,8 +574,7 @@ match the physical reality with a digital program, you learned the differences b
 analog and digital input and worked with a photoresistor, a limit switch, and a shift
 register.
 
-Ahead of us is a dive into two other languages that can also be used to program
-microcontrollers — C and C++.
+Next, we will turn to two other languages that can also be used to program microcontrollers — C and C++.
 
 ## Additional materials
 
