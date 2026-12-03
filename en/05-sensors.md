@@ -382,7 +382,7 @@ necessary components to the program:
 - Timer (*Таймер*) — you will need two of them: a long one and a fast one (we recommend
   giving each of them a label (*Подпись*) so that you can easily tell them apart in the
   program)
-- Digital input
+- Digital input (*Цифровой ввод*)
 - Serial port (*Последовательный порт*) with a baud rate of 9600
 - Calculator (integers) (*Калькулятор (целые числа)*), called `Bit field` (*Битовое поле*)
   further in the program
@@ -535,9 +535,9 @@ voltage level of the digital input.
 On the `Off` → `On` transition, the voltage must be equal to one (`HIGH`), and on the
 transition back, to zero (`LOW`).
 
-##### Stage 7: Parent state
+##### Stage 7: Enclosing state
 
-Add a parent state to monitor the change of the variable:
+Add an enclosing state to monitor the change of the variable:
 
 ![Monitoring state](images/shiftreg-diagram-8.png)
 
