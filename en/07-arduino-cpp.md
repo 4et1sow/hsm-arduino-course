@@ -176,9 +176,9 @@ The standard way of working with a display is to initialize it when the program 
 then to output the necessary information to it as the program runs.
 
 A digital display is a matrix of characters, and a typical size of this matrix is 2 rows
-and 16 columns. This is very similar to storing information in memory byte by byte, which
-we talked about in the previous lesson. Such a display can not only output separate words
-and numbers character by character, but also show controls.
+and 16 columns. This is very similar to the byte-by-byte storage of information in memory, which we discussed 
+in the previous lesson. Such a display can not only output words and numbers one character at a time, 
+but also show interface controls.
 
 The diagram shows the order of the digital display cells:
 
@@ -202,10 +202,9 @@ the `LCD_I2C` class, which has the following useful methods:
   the display; the coordinates have the type `uint8_t` (one unsigned byte: values from 0
   to 255, which is more than enough for a two-line display).
 
-Such a simple interface lets you output almost any information to the display. It only
-remains to figure out how to turn the data the program gets while it runs into sets of
-characters to be shown on the screen. For this, let us leave the display for a while and
-write a simple C++ program that converts numbers into a string.
+Such a simple interface lets you display almost any information. All that remains is to figure out how to convert 
+the data the program receives at runtime into character sequences that can be shown on the screen. 
+To do this, let’s set the display aside for a moment and write a simple C++ program that converts numbers into a string.
 
 > **Electronic stopwatch**
 >
