@@ -135,7 +135,7 @@ several stages.
 
 ![Stages of turning a program from source code into an executable file](images/compilation.svg)
 
-First, the programmer *writes the program text* (the code) and saves the source files to
+First, the programmer *writes the program* (the code) and saves the source files to
 disk. A program may consist of several modules located in different files. Traditionally, C
 uses files with the extensions `.h` (headers) and `.c` (program texts). Besides the code
 files, you may need settings files or build instructions (for example, a `Makefile` or `cmake`
@@ -175,7 +175,7 @@ typical for controller programming.
 
 Imagine that a C program has to control a smart greenhouse and open and close the windows
 depending on the time of day: in the morning the windows should open, and for the night they
-should close. We will tell day from night by the value of the light sensor (see the previous
+should close. We could tell day from night by the value of the light sensor (see the previous
 lesson). The state machine diagram for controlling the greenhouse is shown in the figure:
 
 ![State machine diagram for controlling the smart greenhouse](diagrams/6/greenhouse-sm.svg)
@@ -192,7 +192,7 @@ greenhouse hardware:
 #define DAY_LIGHT 300
 int timer = 0;
 
-/* the function virtually opens and closes the window */
+/* the function simulates opening and closing the window */
 void set_window(int open)
 {
     if (open) {
@@ -215,7 +215,7 @@ input/output and math.
 
 Before the functions are defined, the constant `DAY_LIGHT` and the integer variable `timer`
 are declared. They will come in handy later. You can also see comments in the program — they
-are marked with the symbols `/* … */` and contain explanations of the code.
+are marked with the symbols `/* … */` and contain explanations of the surrounding code.
 
 The first function takes an argument and simply prints text messages. The second function
 takes no arguments but returns an integer. In C a function is defined as follows:
@@ -242,7 +242,7 @@ Functions are needed to perform some actions, which are described in the body of
 enclosed in curly braces (`{}`). Each action is described by a statement, which must end with
 a semicolon (`;`).
 
-Functions can call functions; in that case the function name is followed by its arguments in
+Functions can call other functions. In that case the function name is followed by its arguments in
 parentheses, separated by commas.
 
 In the example above, the first function calls the standard function `printf`, which prints
@@ -250,7 +250,7 @@ the string given in parentheses. In C, strings are written in double quotes. At 
 string there is the special character `\n`, which means "move the cursor to a new line". The
 variable `timer` is passed to `printf` as the second parameter, and its value replaces the
 special code `%d` that appears earlier in the string. So the message about opening or closing
-the window will come with the current time.
+the window will come with the current timestamp.
 
 The `set_window` function is written so that the printed string depends on its argument: if
 you pass `1` or any non-zero value as the `open` argument, it prints that the window is open,
@@ -275,7 +275,7 @@ the program if the variable `timer` keeps growing. By comparing the result of th
 `get_light()` function with the constant `DAY_LIGHT`, we can detect the start of day and
 night.
 
-> **Question:** Study the light graph simulated in the program. How many times will the state
+> **Question:** Examine the light graph simulated in the program. How many times will the state
 > machine go from the "Day" state to the "Night" state during 300 seconds of the program's
 > operation?
 
@@ -290,7 +290,7 @@ the same time is called their curse. We are talking about *pointers*, that is, t
 store the address of other memory cells in memory and to access them.
 
 The memory of a computer or controller is organized as a large set of cells, each of which
-stores a single byte of information. Each such cell has its own sequence number, or *address*.
+stores a single byte of information. Each cell is identified by its address.
 In the figure below, memory is shown in rows of 16 bytes, and each cell has a 2-byte address
 written in hexadecimal notation.
 
@@ -325,7 +325,7 @@ In C and C++ the following expressions are used to work with pointers:
 | Getting the contents of the memory cell the pointer points to | The `*` sign before the pointer name returns the value in memory at this address or lets you write a new value at this address | `count = *t;`<br>`*t = 20;` |
 
 The difficulty of working with pointers is that accessing a wrong address can cause a critical
-error. For example, if you run the following code:
+error. For example, running the following code:
 
 ```c
 int *t = NULL;
@@ -424,7 +424,7 @@ int main(int argc, char** argv)
 ```
 
 Every C program must have a `main` function: program execution starts with it. In this
-function we have implemented the main while loop, which runs until the value of the variable
+function we have implemented a while loop, which runs until the value of the variable
 `timer` reaches `300`.
 
 At the end of the loop we call the special function `next_second`, which pauses for `1` second
@@ -445,9 +445,8 @@ Next we will try to compile and run this program on the command line.
 
 ### 6.4. Working with the compiler on the command line
 
-Let us try to compile the program by running the compiler on the command line. The GNU/Linux
-operating system is convenient for working on the command line; Mac OS X or the WSL subsystem
-in Windows will also do. Otherwise, to build the program you will have to install a
+The GNU/Linux operating system is convenient for working on the command line; Mac OS X or the WSL subsystem
+in Windows will also do. Otherwise, to build the program you will have to install an integrated
 development environment such as Visual Studio or MinGW + VS Code.
 
 Suppose you saved the program in a file named `cleverfarm.c`. Then you can compile and link it
@@ -459,13 +458,13 @@ $ gcc -Wall -o cleverfarm cleverfarm.c -lm
 
 The `gcc` command runs the GNU C Compiler — probably the most widely used C compiler in the
 world today, part of the GNU free software collection and of the GNU/Linux operating system.
-Several parameters are passed to the command:
+Several arguments  are passed to the command:
 
 - `-Wall` tells the compiler to check the code more thoroughly and to print warnings about
   possible errors and incorrect code;
 - `-o cleverfarm` gives the name of the future executable file;
 - `cleverfarm.c` gives the name of the file to compile;
-- `-lm` links the math library; this is needed because we used the `sin` function from it.
+- `-lm` links the math library; it is needed because we used the `sin` function from it.
 
 When you run the command, you may get warnings and error messages, or you may get no message
 at all. The latter means that everything is fine: in UNIX and GNU/Linux programs by convention
@@ -523,18 +522,17 @@ application programs.
 The C++ language was proposed as an improvement of C that keeps all its flexibility and other
 strengths. The name C++ contains a pun that programmers love: the `++` operator in C means
 "increase the value of a variable by 1". One of the most important extensions in C++ was
-support for *object-oriented programming* (OOP). This popular programming style is based on
+support for *object-oriented programming* (OOP). This popular programming paradigm is based on
 defining *objects* and *classes* of objects that store all the necessary information about
 themselves, change when special action functions are called, interact with each other this
 way, and maintain their internal state. Thanks to OOP, programmers can represent the whole
 programmed world as objects and their interactions.
 
-Let us try to "translate" our greenhouse state machine diagram into the language of OOP as
-implemented in C++:
+Let us try to implement our greenhouse state machine diagram in C++ with OOP:
 
 ![State machine diagram for controlling the smart greenhouse in C++](diagrams/6/greenhouse-c++.svg)
 
-What has changed in this diagram? Controlling the window and getting information from the
+What has been changed in this diagram? Controlling the window and getting information from the
 sensor are now "packed" into function calls of the objects with the same names, `window` and
 `light_sensor`. In C++ you can call predefined functions (or, as they are called in C++, class
 *methods*) of objects with the dot symbol (`.`), or with the arrow (`->`) if we call them
@@ -607,9 +605,8 @@ also notice that C++ has single-line comments marked with two slashes `//` (this
 comment has also been available in C since the C99 standard).
 
 Before using objects in C++, you first need to define a class of objects — in fact, to define
-your own complex data type with the word `class` and the class name. A class can contain
-internal constants and variables as well as functions, or methods, which can access not only
-their arguments but also the constants and variables described in the class.
+your own complex data type with the word `class` and the class name. A class can contain constants and variables as well as 
+functions (methods), which can access not only their arguments but also the constants and variables defined in the class.
 
 The description of the first class, `Window`, starts with a special function whose name is the
 same as the class name. This is the constructor, the function that is called when an object is
@@ -721,7 +718,7 @@ C++ programs also use the `main` function. In this case the `main` function cont
 declaration of the variable `timer` with the global time in seconds, the declarations of the
 window, light sensor, and state machine objects, and the basic program loop.
 
-Let us try to compile the program by running the C++ compiler on the command line. Suppose you
+Let us try to compile the program by running the C++ compiler on the command line. Let’s say you
 saved the program in a file named `cleverfarm.cpp`. Then you can compile and link it into an
 executable file with the following command:
 
@@ -730,7 +727,7 @@ $ g++ -Wall -o cleverfarm++ cleverfarm.cpp
 ```
 
 The `g++` command runs the GNU C++ Compiler, part of the GNU free software collection and of
-the GNU/Linux operating system. Several parameters are passed to the command:
+the GNU/Linux operating system. Several arguments are passed to the command:
 
 - `-Wall` tells the compiler to check the code more thoroughly and to print warnings about
   possible errors and incorrect code;
