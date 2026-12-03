@@ -18,7 +18,7 @@ can study only the theoretical part of the lesson.
 
 Since the Arduino controller first appeared, its developers have intended it to be
 programmed in C++. To make things easier for beginners, an integrated development
-environment (IDE) adapted for programming the controller was created—the Arduino IDE.
+environment (IDE) adapted for programming the controller was created — the Arduino IDE.
 
 ![The Arduino IDE screen](images/arduino-ide.png)
 
@@ -26,12 +26,12 @@ The Arduino IDE brings all the stages of program development together in one env
 
 1.  Writing the code itself, including working with several files of a program at once.
 2.  Downloading and adding extra libraries, for example, to work with a digital display.
-3.  Choosing the board model the program will be compiled for and flashed to, for example,
+3.  Choosing the board model the program will be compiled for and uploaded to, for example,
     the Arduino Uno.
 4.  Compiling the code and fixing errors.
-5.  Flashing the final program to the board.
+5.  Uploading the final program to the board.
 
-This combination of functions makes the IDE the one complete workplace a programmer needs.
+This combination of functions makes the IDE the only complete workplace a programmer needs.
 
 The Arduino IDE is free and open-source software. It installs and works the same way on
 different operating systems: Linux, Windows, and macOS.
@@ -68,12 +68,12 @@ void loop()
 A program for Arduino is a little different from a typical C++ program. Instead of the
 `main` function, it has two required functions:
 
-- `setup`—contains the instructions that initialize the controller;
-- `loop`—the main loop of the program; this function runs over and over while the
+- `setup` — contains the instructions that initialize the controller;
+- `loop` — the main loop of the program; this function runs over and over while the
   controller works.
 
 Port number `2` (set in the `LED` constant), which the LED is connected to, is set to
-output (`OUTPUT`) by the `pinMode` call—depending on the program, this port can then have
+output (`OUTPUT`) by the `pinMode` call — depending on the program, this port can then have
 a high (`HIGH`, or 5 V) or a low voltage (`LOW`, 0 V). Note that in C and C++ the equality
 check symbol (`==`) is different from the assignment symbol (`=`), and it is important not
 to mix them up! Besides that, the global variable `light` is initialized; it stores the
@@ -109,7 +109,7 @@ You can see that the program in machine code takes only 946 bytes, which is just
 controller's flash memory available for programs. Besides, the variables used in the
 program take only 11 bytes of RAM, which of course fits into the available 2 KB.
 
-Before flashing the program to the controller, make sure that the right controller and its
+Before uploading the program to the controller, make sure that the right controller and its
 port are selected in the Tools menu (the port value is given for Linux; on Windows there
 will be a different string here):
 
@@ -191,14 +191,14 @@ The coordinates are counted from the top left corner, which has the coordinates 
 The [LCD_I2C](https://github.com/blackhack/LCD_I2C/) library provides the programmer with
 the `LCD_I2C` class, which has the following useful methods:
 
-- `begin()`—initialize the display;
-- `backlight()`—turn on the display backlight;
-- `clear()`—clear the whole display;
-- `print(const char* s)`—print the string `s` on the display starting from the current
+- `begin()` — initialize the display;
+- `backlight()` — turn on the display backlight;
+- `clear()` — clear the whole display;
+- `print(const char* s)` — print the string `s` on the display starting from the current
   cursor position; the cursor moves by the number of printed characters. The argument `s`
-  is a pointer to the memory area where the string is stored—the typical way of working
+  is a pointer to the memory area where the string is stored — the typical way of working
   with text data in C and C++; we will come back to this later;
-- `setCursor(uint8_t col, uint8_t row)`—move the cursor to the coordinates `(col; row)` on
+- `setCursor(uint8_t col, uint8_t row)` — move the cursor to the coordinates `(col; row)` on
   the display; the coordinates have the type `uint8_t` (one unsigned byte: values from 0
   to 255, which is more than enough for a two-line display).
 
@@ -210,12 +210,12 @@ write a simple C++ program that converts numbers into a string.
 > **Electronic stopwatch**
 >
 > Write a C++ program that prints on the screen the number of seconds elapsed since the
-> program started, written as on a stopwatch—MM:SS, where MM is two digits of minutes
+> program started, written as on a stopwatch — MM:SS, where MM is two digits of minutes
 > (00–59) and SS is two digits of seconds (00–59).
 
 This program has two parts:
 
-1.  converting the total number of elapsed seconds into two numbers—minutes and seconds;
+1.  converting the total number of elapsed seconds into two numbers — minutes and seconds;
 2.  writing the resulting numbers (minutes and seconds) into a string.
 
 Let us go through them one by one. To get the number of minutes, it is enough to divide
@@ -254,7 +254,7 @@ messages for the user.
 If we need to work with strings that change, we need a pointer to memory that can be
 modified. In this case, instead of a pointer, you can declare an array together with the
 size of the memory you need. In C/C++, the following notation is also called an *array
-declaration*: `char buffer[20];`—the object `buffer` in the program will stand for a
+declaration*: `char buffer[20];` — the object `buffer` in the program will stand for a
 reserved memory block of 20 bytes (it is automatically converted into a pointer to the
 first element of the block), where you can write characters and then overwrite them.
 Pointers and arrays in C have similar semantics, but they should not be confused.
@@ -282,13 +282,13 @@ string `MM:SS` into the `buffer` memory.
 
 The `snprintf` function takes the following arguments:
 
-1.  the address to write the string to—`buffer`;
-2.  the memory size limit—6 bytes; note that we need the 6th byte to store the zero byte
+1.  the address to write the string to — `buffer`;
+2.  the memory size limit — 6 bytes; note that we need the 6th byte to store the zero byte
     that ends the string;
 3.  the format string, which tells how to interpret and print the two numbers (here, 2
-    decimal digits per number)—`"%02d:%02d"`, with a colon `:` as the separator between
+    decimal digits per number) — `"%02d:%02d"`, with a colon `:` as the separator between
     them;
-4.  and the list of the arguments mentioned in the format string—`minutes`, `seconds`.
+4.  and the list of the arguments mentioned in the format string — `minutes`, `seconds`.
 
 After the `snprintf` function runs, `buffer` holds a string that can then be shown to the
 user by any means available.
@@ -352,7 +352,7 @@ generated for the diagram you have drawn:
 
 You can notice that an Arduino Uno project generates C++ code, which will then be compiled
 and uploaded to the controller exactly as we uploaded code with the Arduino IDE. You can
-see that the Arduino execution loop—`loop`—checks whether events have fired, dispatches
+see that the Arduino execution loop — `loop` — checks whether events have fired, dispatches
 (sends out) events, and so on.
 
 You can also modify the generated code and then upload it to the controller. So you can
@@ -391,10 +391,10 @@ is connected to port number 2.
 To assemble the circuit, you will need the following components:
 
 - an Arduino Uno microcontroller;
-- a resistor of about 220 Ω—1 pc.;
-- an LED—1 pc.;
-- male-to-male jumper wires—3 pcs.;
-- a breadboard—1 pc.
+- a resistor of about 220 Ω — 1 pc.;
+- an LED — 1 pc.;
+- male-to-male jumper wires — 3 pcs.;
+- a breadboard — 1 pc.
 
 #### Writing the program in the Arduino IDE
 
@@ -435,7 +435,7 @@ The next practical task is about using an LCD display.
 >
 > Assemble an Arduino circuit with an LCD display and write a C++ program for Arduino that
 > shows on the display the number of seconds elapsed since power-on, written as on a
-> stopwatch—MM:SS, where MM is two digits of minutes (00–59) and SS is two digits of
+> stopwatch — MM:SS, where MM is two digits of minutes (00–59) and SS is two digits of
 > seconds (00–59).
 
 #### Assembling the circuit on Arduino
@@ -443,8 +443,8 @@ The next practical task is about using an LCD display.
 To assemble the circuit, you will need the following components:
 
 - an Arduino Uno microcontroller;
-- an LCD display with an I2C connection—1 pc.;
-- male-to-male/male-to-female jumper wires—4 pcs.
+- an LCD display with an I2C connection — 1 pc.;
+- male-to-male/male-to-female jumper wires — 4 pcs.
 
 The diagram shows what the connection of the display to the controller board may look
 like:
@@ -530,7 +530,7 @@ You can try to program this winner detector:
 > - it announces the winner by blinking the corresponding LED and showing the final times
 >   of the teams on the display.
 
-You can learn more about a fuller version of this project on GitHub—[the HSM-Box
+You can learn more about a fuller version of this project on GitHub — [the HSM-Box
 project](https://github.com/dralex/hsm-box). In this implementation, the device was built
 with 2 LEDs and 2 buttons for choosing the leading team, as well as an LCD display and 3
 control buttons. The outside and the inside of the device are shown in the photos:
@@ -722,7 +722,7 @@ In this lesson, we looked at using the C++ language to program Arduino controlle
 systems often use peripheral and additional devices, such as an LCD display. The lesson
 showed how these devices are built into the work of a digital controller.
 
-The next, final lesson will be about controlling external devices—such as relays and
+The next, final lesson will be about controlling external devices — such as relays and
 servos, which let an autonomous system solve real tasks.
 
 ## Additional materials
