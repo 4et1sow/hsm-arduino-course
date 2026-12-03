@@ -404,61 +404,281 @@ Today PWM is used everywhere:
 > > Take a second smartphone, turn on its camera, and point it at the screen of the phone
 > being tested (with the brightness set to the minimum). On the camera screen you will see
 > black running stripes—these are exactly the phases when the screen goes completely dark.
-> The lower the brightness, the wider and clearer these stripes.
+> The lower the brightness, the wider and clearer these stripes will be.
+
+##### PWM control in Cyberiada IDE
+
+When you start programming in the HSM language in the Cyberiada IDE editor, you will
+notice an amazing thing. The environment has two different components, both of which use
+PWM, but they are configured in completely different ways! The point is that PWM can be
+used for two fundamentally different tasks:
+
+###### Power control
+
+For this, the PWM component (*ШИМ*) is used: it lets you set a duty cycle from 0 to 255 on
+a pin, where 0 means no voltage (0 V) and 255 means the maximum possible voltage (5 V).
+The number 255 was chosen because the microcontroller memory stores data in bytes, and one
+byte holds a number from 0 to 255. We use this component when we need to smoothly light
+up an LED strip, change the fan speed, or start a motor.
+
+![Choosing the PWM component](images/cybide-pwm-component.png)
+
+###### Sending commands
+
+The Servo component (*Сервопривод*) also has a pulse width, but here it is set in
+microseconds (from 544 to 2400 µs). A servo has its own motor and control board—it does
+not ask the Arduino for operating power over the signal wire (it has a separate power
+supply). Instead, PWM is used here as a command: if a short 544-microsecond signal
+arrives, the servo must turn to 0 degrees, and if a long 2400-microsecond one arrives, it
+must turn to 180 degrees.
+
+![Choosing the Servo component](images/cybide-servo-component.png)
+
+Thus, ordinary PWM delivers power, while servo PWM carries information about the exact
+angle of rotation. The first is used in simple devices that control intensity—brighter,
+faster, louder (power 0–255). The second is used in smarter devices that have their own
+control boards and wait for commands of exact position: where to turn, which way to go,
+and so on (microseconds from 544 to 2400).
 
 > **Try it yourself**: In which of the following cases should the PWM value be set in power
-> control:
+> levels (from 0 to 255), and in which in microseconds (from 544 to 2400):
 >
-> - controlling a relay that switches a pump on and off;
-> - controlling a servo that opens a window to a precise angle;
-> - turning an LED on and off with a digital output?
+> 1.  Smoothly change the rotation speed of an exhaust cooling fan;
+> 2.  Turn the frame of a greenhouse window exactly 45 degrees for ventilation;
+> 3.  Make a supplementary grow light half as bright;
+> 4.  Change the brightness of the emergency indicator for low water in the tank.
 >
-> Explain your choice.
+> The only option here that requires an exact position is the second one. For it, it is
+> more correct to set the pulse width in microseconds: an angle of 45° corresponds to a
+> pulse width of about 1008 µs.
+>
+> The other cases control the overall intensity, so they use power levels.
+
+In the practical part we will look more closely at the PWM and Servo components in the
+context of applied tasks.
 
 ## Practical part
 
-For the practical part, you can use any available electronics kit based on the Arduino
-controller, or the controller itself with simple electronic components. You can also use
-the Cyberiada IDE editor to learn how to work with diagrams, and online Arduino simulators
-to assemble electronic circuits.
+### 8.5. Watering with a relay
 
-### 8.5. Assembling the watering system
+Let us solve the following task:
 
-The task for the practical part:
-
-> **Watering with a relay on Arduino**
+> **Watering at the press of a button**
 >
-> Write a program for a greenhouse that waters plants using a relay: when the button is
-> pressed, the water flows; when it is released, the water stops. Then assemble the
-> circuit on a breadboard with an Arduino microcontroller and test the program.
+> Write a program for a greenhouse in which watering is done when a button is pressed.
+> Build a prototype of this greenhouse using an Arduino microcontroller.
 
-To assemble the circuit, you will need:
+#### Building on Arduino
+
+To build the greenhouse, you will need the following components:
 
 - an Arduino Uno microcontroller;
-- a relay module;
-- a tactile button;
-- a pump (or a motor for demonstration);
-- resistors and jumper wires;
-- a breadboard.
+- one 5 V relay module (for example, TONGLING JQC-3FF-S-Z);
+- one tactile button;
+- one resistor of about 10 kΩ;
+- one battery pack (with a 3 V output);
+- one pump (3 V);
+- male-to-male jumper wires;
+- one breadboard;
+- water and soil for watering.
 
-![Connecting the relay and the pump](images/relay-arduino.png)
+To test and debug the program, assemble the following circuit on the breadboard:
 
-### 8.6. Moving the diagram to the Cyberiada IDE editor
+![Wiring diagram for connecting to Arduino](images/waterpump-arduino.png)
+
+It corresponds to this schematic:
+
+![Schematic of connecting the relay to Arduino](images/waterpump-circuit.jpg)
+
+#### Program in Cyberiada IDE
+
+First try to write the program yourself, and only then look at our solution.
 
 Open the Cyberiada IDE editor and create a new file for the Arduino Uno platform. Add the
-necessary components and create the program according to the diagram you drew.
+necessary components to the program:
 
-## Summing up
+- Button (*Кнопка*);
+- Digital output (*Цифровой вывод*) (in the program it will appear as RelayPin
+  (*ПинРеле*)).
 
-In this lesson, you learned about controlling external devices with relays and motors,
-including the use of PWM for precise control. You also practiced analyzing complex
-systems like a smart greenhouse and implementing control logic with state machines.
+The simplest version of the program has two states:
 
-This concludes the course. Congratulations on completing it!
+- `Off`: on entry, the `RelayPin` component performs the `Set low voltage` (*В низкое
+  напряжение*) action;
+- `On`: on entry, the `RelayPin` component performs the `Set high voltage` (*В высокое
+  напряжение*) action.
+
+The transition from `Off` to `On` happens when the button is pressed and held, and the
+transition back happens when it is released.
+
+The resulting diagram in Cyberiada IDE:
+
+![Diagram for applying voltage to the relay](images/waterpump-diagram.png)
+
+This simple circuit lets us send the required voltage to the relay pin, which in turn
+starts the pump. Later the greenhouse automation can be improved—for example, by
+connecting sensors (for example, light or soil moisture sensors) and an LCD display that
+shows the current soil state, the date of the last watering, and so on.
+
+### 8.6. Lighting control with PWM
+
+Let us solve the following task:
+
+> **LED brightness**
+>
+> Write a program for a lamp in a smart greenhouse that has three light levels switched by
+> pressing a button:
+>
+> - dimmed;
+> - medium;
+> - brightest.
+>
+> Demonstrate the program with an LED using an Arduino microcontroller.
+
+#### Building on Arduino
+
+To build the greenhouse, you will need the following components:
+
+- an Arduino Uno microcontroller;
+- one LED;
+- one tactile button;
+- one 220 Ω resistor;
+- one 10 kΩ resistor;
+- male-to-male jumper wires;
+- one breadboard.
+
+To test and debug the program, assemble the following circuit on the breadboard:
+
+![Wiring diagram for connecting the LED to Arduino](images/pwc-light-arduino.png)
+
+It corresponds to the following schematic:
+
+![Schematic of connecting the LED to Arduino](images/pwc-light-circuit.jpg)
+
+#### Program in Cyberiada IDE
+
+Since the task only requires changing the intensity, we will use the PWM component and
+set the required levels by controlling the voltage. And here is a small hint: a step of 51
+units is the most convenient, since it equals 1 V.
+
+First try to write the program yourself, and only then look at our solution.
+
+Open the Cyberiada IDE editor and create a new file for the Arduino Uno platform. Add the
+necessary components to the program:
+
+- LED (*Светодиод*);
+- PWM;
+- Button.
+
+A simple version of the program has four states:
+
+- `Off`: on entry, the `PWM` component performs the `Set (0)` (*Установить (0)*) action;
+- `Dimmed`: on entry, the `PWM` component performs the `Set (51)` action;
+- `Medium`: on entry, the `PWM` component performs the `Set (153)` action;
+- `Brightest`: on entry, the `PWM` component performs the `Set (255)` action.
+
+The transitions between the states happen on the `Button.Click` (*Кнопка.Клик*) event.
+
+The final diagram in Cyberiada IDE may look like this:
+
+![Diagram for switching the LED brightness level with
+PWM](images/pwc-light-diagram.png)
+
+Note that for the program to work correctly, the PWM and the LED must be connected to the
+same PWM-capable pin (on the Arduino Uno these pins are marked with the "~" sign—3, 5, 6,
+9, 10, 11). If needed, you can improve the program by adding a second button that lowers
+the brightness.
+
+### 8.7. Turning a window with a servo
+
+Let us solve the following task:
+
+> **Window at 45°**
+>
+> Write a program for a window in a smart greenhouse that has three opening levels
+> switched by pressing a button:
+>
+> - tightly closed;
+> - open 45 degrees;
+> - fully open.
+>
+> Demonstrate the program with a servo using an Arduino microcontroller.
+
+#### Building on Arduino
+
+To build the greenhouse, you will need the following components:
+
+- an Arduino Uno microcontroller;
+- one servo;
+- one tactile button;
+- one 10 kΩ resistor;
+- four AAA batteries;
+- male-to-male jumper wires;
+- one breadboard.
+
+To test and debug the program, assemble the following circuit on the breadboard:
+
+![Wiring diagram for connecting the servo to Arduino](images/servo-arduino.png)
+
+The corresponding schematic:
+
+![Schematic of connecting the servo to Arduino](images/servo-circuit.jpg)
+
+#### Program in Cyberiada IDE
+
+This task is more demanding about the exact angle, so we will not add a separate PWM
+component but will work with the Servo component directly.
+
+First try to write the program yourself, and only then look at our solution.
+
+Open the Cyberiada IDE editor and create a new file for the Arduino Uno platform. Add the
+necessary components to the program:
+
+- Servo;
+- Button.
+
+Since the Servo is a smart module, the program can be implemented in two ways:
+
+##### Setting the angle directly
+
+The servo angle can be set directly with the `Set angle` (*Установить угол*) command.
+Then the program will consist of three successive states:
+
+- `Tightly closed`—0°;
+- `Open 45 degrees`—45°;
+- `Fully open`—180°.
+
+A version of the program that sets the angle in degrees:
+
+![Servo control diagram](images/servo-diagram.png)
+
+##### Setting the angle with the pulse width
+
+The second option is to set the angle with the pulse width, using the `Set period`
+(*Установить период*) command. The recommended values for 0 and 180 degrees given in the
+Cyberiada IDE documentation (*Документация*) are 544 and 2400 µs, respectively. All that
+remains is to calculate the pulse width needed for 45 degrees:
+
+- Step per degree: (2400-544)/180 ≈ 10.311 µs/degree;
+- Calculation for 45°: 544 + (10.311 × 45) = 1008 µs.
+
+Once the calculations are done, it is easy to recreate the program of three states
+(modes).
+
+A version of the program that sets the angle with the pulse width:
+
+![Servo control diagram using the pulse width](images/servo-diagram-impulse.png)
+
+## Summary
+
+In this lesson we moved from analyzing a ready-made infographic to modeling and building
+a prototype of our own greenhouse. In this course we have gone from the simplest LED
+programs to complex concepts such as "cyber-physical systems" and "new engineering
+thinking". We hope you will continue on this path with us or on your own. Good luck!
 
 ## Additional materials
 
-- [Introductory course on digital electronics "Fundamentals of circuit
+- [Introductory course on digital electronics "Basics of circuit
   design"](https://platform.kruzhok.org/tpost/axxie2oba1-osnovi-shemotehniki) (in Russian);
 - McDonald K. The History of the Relay: How the Computer Emerged from Radio, Telephone,
   and Telegraph. Moscow: DMK Press, 2022 (in Russian).

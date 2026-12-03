@@ -4,7 +4,7 @@
 
 # 5. Control with sensors: analog and digital ports
 
-Now when we have learned the basics of HSM and simple Arduino programs, we are ready to
+Now that we have learned the basics of HSM and simple Arduino programs, we are ready to
 move on! This lesson opens the second part of our course, devoted to deeper and more
 applied programming of the Arduino microcontroller: working with external sensors, learning
 the basics of the C++ language, connecting a relay and a servo. With enough practice, you
@@ -371,4 +371,203 @@ To test and debug the program, assemble the following circuit on a breadboard:
 To overcome bounce, we need to wait until the voltage clearly settles, so we have to check
 how the value changes over time. Timers can be used for this kind of monitoring.
 
-Now try to create a test program i
+Now try to create a test program in the Cyberiada IDE on your own. We recommend looking at
+our solution only after you have made your own attempt.
+
+#### Solution for the basic program
+
+Open the Cyberiada IDE editor and create a new file for the Arduino Uno platform. Add the
+necessary components to the program:
+
+- Timer (*Таймер*) — you will need two of them: a long one and a fast one (we recommend
+  giving each of them a label (*Подпись*) so that you can easily tell them apart in the
+  program)
+- Digital input
+- Serial port (*Последовательный порт*) with a baud rate of 9600
+- Calculator (integers) (*Калькулятор (целые числа)*), called `Bit field` (*Битовое поле*)
+  further in the program
+- Shift register (data input 4, clock 7, strobe 0, bit order: first bit)
+- Custom events: two User signal components (*Свой сигнал*), `Bit field shifted`
+  (*Битовое поле сдвинуто*) and `Init done` (*Иниц. Завершена*) (we recommend giving each
+  of them a label so that you can easily tell them apart in the program)
+
+Then create the following program in the editor, going through these stages.
+
+##### Stage 1: Initialization
+
+Initialize the sequence in the bit field:
+
+![Diagram for initializing the sequence](images/shiftreg-diagram-1_new.png)
+
+On entry to the `Initialization` state, add:
+
+- component `Bit field` — action `Set` (*Установить*) — value "1";
+- component `Init done` — action `Call` (*Вызов*).
+
+On the `Call` event of the `Init done` component, a transition to the next state is made.
+
+##### Stage 2: Turning the LEDs off
+
+Create a state in which all the LEDs are turned off:
+
+![Adding the shift action](images/cybide-shiftreg-add-action.png)
+
+![Diagram for turning the LEDs off](images/shiftreg-diagram-2.png)
+
+On entry to the `Off` state, add:
+
+- component `Shift register` — action `Shift` (*Сдвиг*) — parameter "0";
+- component `Long timer` (*Долгий таймер*) — action `Start` (*Старт*) — interval (*Интервал*)
+  200 ms.
+
+On exit from the state, add:
+
+- component `Long timer` — action `Disable` (*Отключить*).
+
+On the `Timeout` event (*Тайм-аут*) of the `Long timer` component, with a guard condition
+on the voltage level of the digital input (equal to 1), a transition to the `Filter on`
+state is made.
+
+##### Stage 3: Filter state
+
+Create the first filter state:
+
+![Diagram with the filter state](images/shiftreg-diagram-3.png)
+
+On entry to the `Filter on` state, add:
+
+- component `Long timer` — action `Start` — interval 100 ms;
+- component `Fast timer` (*Быстрый таймер*) — action `Start` — interval 2 ms.
+
+On exit from the state, add:
+
+- component `Long timer` — action `Disable`;
+- component `Fast timer` — action `Disable`.
+
+On the `Timeout` event of the `Fast timer` component, with a guard on the voltage level of
+the digital input (equal to zero), a transition back to the `Off` state is made.
+
+On the `Timeout` event of the `Long timer` component, a transition to the next state, `On`,
+is made. Here the `Fast timer` watches for the release of the
+button: every 2 ms it checks whether the contacts have come apart. If they have, the
+program returns to the `Off` state.
+
+If the `Long timer` expires successfully, a transition to the next state, `On`, is made.
+
+##### Stage 4: Next LED
+
+Create a state in which the next LED in the chain lights up:
+
+![Diagram of the state that lights the LEDs](images/shiftreg-diagram-4.png)
+
+Controlling the shift register:
+
+![Adding the shift action](images/cybide-shiftreg-add-action-2.png)
+
+Shifting the value of the bit field:
+
+![Adding an action for the bit field](images/cybide-bitshift-add-action.png)
+
+![Adding a guard condition on the transition](images/cybide-bitshift-guard.png)
+
+The state at this point:
+
+![Diagram of the state with the shift](images/shiftreg-diagram-5_new.png)
+
+On entry to the `On` state, add:
+
+- component `Long timer` — action `Start` — interval 200 ms;
+- component `Shift register` — action `Shift` — the parameter comes from the `Bit field`
+  component, attribute `Result` (*Результат*) — we pass the current bit sequence to the shift
+  register to light the corresponding LED;
+- component `Bit field` — action `Bitwise shift left` (*Битовый сдвиг влево*) — parameter
+  "1" — we move on to the next LED;
+- component `Bit field shifted` — action `Call` (*Вызвать*).
+
+On the internal event `Call` of the `Bit field shifted` component, a guard condition with
+the `Bit field` component, the `Result` attribute, and the parameter `>= 0b10000` is
+checked. If it is true, the bit field returns to its initial value (parameter "1"), which
+corresponds to the first LED. If the condition is false, the bit sequence has not yet gone
+past the fourth LED in the chain.
+
+On the `Timeout` event of the `Long timer` component, a guard condition with the `Digital
+input` component, the `Voltage` attribute (*Напряжение*), and the parameter "0" is checked.
+If the condition is true, a transition to the next state is made. On exit, we disable the
+timer.
+
+##### Stage 5: Second filter state
+
+Create the second filter state:
+
+![Diagram of the second filter state](images/shiftreg-diagram-6.png)
+
+On entry to the `Filter off` state, add:
+
+- component `Long timer` — action `Start` — interval 100 ms;
+- component `Fast timer` — action `Start` — interval 2 ms.
+
+On exit from the state, add:
+
+- component `Long timer` — action `Disable`;
+- component `Fast timer` — action `Disable`.
+
+On the `Timeout` event of the `Fast timer` component, with a guard on the voltage level of
+the digital input (equal to one), a transition back to the `On` state is made.
+
+On the `Timeout` event of the `Long timer` component, a transition to the next state, `Off`,
+is made.
+
+##### Stage 6: Transition events
+
+Create the transition events:
+
+![Diagram with the transitions](images/shiftreg-diagram-7.png)
+
+The transitions between the states are made on the `Timeout` event with guards on the
+voltage level of the digital input.
+
+On the `Off` → `On` transition, the voltage must be equal to one (`HIGH`), and on the
+transition back, to zero (`LOW`).
+
+##### Stage 7: Parent state
+
+Add a parent state to monitor the change of the variable:
+
+![Monitoring state](images/shiftreg-diagram-8.png)
+
+Adding the action that writes to the serial port:
+
+![Writing to the serial port](images/cybide-shiftreg-add-log-action.png)
+
+The parameter of the write action that prints the variable:
+
+![Printing the value of the variable to the port](images/cybide-shiftreg-serial-param.png)
+
+In the parent state `Switching with filter`, on the `Change` event (*Изменение*) of the
+`Digital input` component, add:
+
+- component `Serial port` — action `Print with newline` (*Вывод с переносом*) — parameter
+  `Voltage` from the `Digital input` component.
+
+This update is used to print the current voltage to the serial monitor.
+
+##### Final result
+
+The final diagram of the debounce filter:
+
+![Diagram of the debounce filter](images/shiftreg-diagram-final.png)
+
+## Summary
+
+In this lesson, we did not just study HSM but used it as a tool to control real devices. To
+match the physical reality with a digital program, you learned the differences between
+analog and digital input and worked with a photoresistor, a limit switch, and a shift
+register.
+
+Ahead of us is a dive into two other languages that can also be used to program
+microcontrollers — C and C++.
+
+## Additional materials
+
+- [Introductory course on digital electronics "Fundamentals of circuit
+  design"](https://platform.kruzhok.org/tpost/axxie2oba1-osnovi-shemotehniki) (in Russian)
