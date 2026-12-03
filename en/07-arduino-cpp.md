@@ -374,7 +374,7 @@ and microcontrollers."
 
 > **Blink an LED**
 >
-> Write a C++ program for Arduino that makes an LED blink routinely: turn on, turn off
+> Write a C++ program for Arduino that makes an LED blink regularly: turn on, turn off
 > a second later, then turn on again, and so on.
 
 #### Assembling the circuit on Arduino
@@ -516,7 +516,7 @@ You can try to program this winner detector:
 
 > **Capture the Flag in C++**
 >
-> Build the device and write a program for the “Capture the Flag” game that implements the following behaviour:
+> Build the device and write a program for the “Capture the Flag” game that implements the following behavior:
 >
 > - It counts the game session time (5 minutes by default, set in an interactive menu with
 >   the display);
@@ -691,7 +691,7 @@ void hal_display_final(int winner, int red, int green)
 }
 ```
 
-For unexpected situations, an error messages can be displayed:
+For unexpected situations, error messages can be displayed:
 
 ```cpp
 void hal_display_error(const char* s)
