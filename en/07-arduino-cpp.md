@@ -214,8 +214,8 @@ To do this, let’s set the display aside for a moment and write a simple C++ pr
 
 This program has two parts:
 
-1.  converting the total number of elapsed seconds into two numbers — minutes and seconds;
-2.  writing the resulting numbers (minutes and seconds) into a string.
+1.  Converting the total number of elapsed seconds into minutes and seconds;
+2. Writing those two numbers into a string.
 
 Let us go through them one by one. To get the number of minutes, it is enough to divide
 the total number of seconds by 60 as integers (this is how the `/` operation works for
@@ -228,8 +228,8 @@ int minutes = time / 60; // minutes == 2
 int seconds = time % 60; // seconds == 7
 ```
 
-We will start turning numbers into a string by going back to the question of how memory is
-organized in a C program. In the C programming language, you can have two types of
+We will begin the conversion of numbers into a string by returning to the question of how memory is organized in a C program. 
+In the C programming language, you can have two types of
 strings: immutable strings, which are defined right in the code and enclosed in double
 quotes `"`, and variable strings, which have to be stored in single-byte arrays. Look at
 how these strings are stored in memory:
@@ -246,17 +246,16 @@ bytes).
 
 It is important that in C/C++ constant strings end with a zero byte, which is placed right
 after the last character of the string. That is why this way of storing strings is called
-*null-terminated strings*. As a result, such a string takes 14 bytes in memory. We have
-already met immutable strings in the `printf` function calls, where they held particular
-messages for the user.
+*null-terminated strings*. As a result, such a string takes 14 bytes in memory. We have already encountered immutable strings 
+in `printf` calls, where they held specific messages for the user.
 
-If we need to work with strings that change, we need a pointer to memory that can be
-modified. In this case, instead of a pointer, you can declare an array together with the
+If we need to work with strings that can change, we need a pointer to modifiable memory. 
+In this case, instead of a pointer, you can declare an array together with the
 size of the memory you need. In C/C++, the following notation is also called an *array
 declaration*: `char buffer[20];` — the object `buffer` in the program will stand for a
 reserved memory block of 20 bytes (it is automatically converted into a pointer to the
-first element of the block), where you can write characters and then overwrite them.
-Pointers and arrays in C have similar semantics, but they should not be confused.
+first element of the block), where one can write characters and then overwrite them.
+Pointers and arrays in C have similar semantics, but they should not be confused with each other.
 
 Now everything is ready to save the stopwatch into a string to show it later on the screen
 or on an LCD display:
@@ -281,13 +280,12 @@ string `MM:SS` into the `buffer` memory.
 
 The `snprintf` function takes the following arguments:
 
-1.  the address to write the string to — `buffer`;
-2.  the memory size limit — 6 bytes; note that we need the 6th byte to store the zero byte
-    that ends the string;
+1.  the address where the string will be written — `buffer`;
+2.  the maximum size of the buffer — 6 bytes; note that the 6th byte is needed to store the terminating zero byte;
 3.  the format string, which tells how to interpret and print the two numbers (here, 2
     decimal digits per number) — `"%02d:%02d"`, with a colon `:` as the separator between
     them;
-4.  and the list of the arguments mentioned in the format string — `minutes`, `seconds`.
+4.  and the arguments referenced in the format string — `minutes`, `seconds`.
 
 After the `snprintf` function runs, `buffer` holds a string that can then be shown to the
 user by any means available.
@@ -344,29 +342,28 @@ that turns an LED on when a button is pressed:
 
 ![Diagram that turns an LED on when a button is pressed](images/led-button-diagram.png)
 
-After that, you can go to the **Compiler** tab (*Компилятор*) and see the C++ code
+After that, you can navigate to the **Compiler** tab (*Компилятор*) and see the C++ code
 generated for the diagram you have drawn:
 
 ![Code generated in the Cyberiada IDE](images/cybide-diagram-code.png)
 
 You can notice that an Arduino Uno project generates C++ code, which will then be compiled
 and uploaded to the controller exactly as we uploaded code with the Arduino IDE. You can
-see that the Arduino execution loop — `loop` — checks whether events have fired, dispatches
+note that the Arduino execution loop — `loop` — checks whether events have fired, dispatches
 (sends out) events, and so on.
 
 You can also modify the generated code and then upload it to the controller. So you can
 quickly prototype the program logic with state machine diagrams and then refine the
 resulting C++ code.
 
-Thus, programming the logic with state machines has the same capabilities as programming
-controllers in C++, but it lets you get the logic of the end applications quickly.
+Thus, programming with state machines has the same power as programming controllers in C++, 
+yet allows you to develop the logic of end applications much faster.
 
 ## Practical part
 
-For the practical part, you can use any of the available electronic kits based on the
-Arduino controller, or use the controller itself and simple electronic components. You can
-also use the Arduino IDE to write and compile the program and then upload it to the
-controller.
+For the practical part, you can use any of the available Arduino-based electronic kits, 
+or the controller itself with simple electronic components. 
+You can also use the Arduino IDE to write, compile, and upload the program to the controller.
 
 ### 7.6. Practice in C++ programming for Arduino
 
@@ -377,7 +374,7 @@ and microcontrollers."
 
 > **Blink an LED**
 >
-> Write a C++ program for Arduino that makes an LED blink periodically: turn on, turn off
+> Write a C++ program for Arduino that makes an LED blink routinely: turn on, turn off
 > a second later, then turn on again, and so on.
 
 #### Assembling the circuit on Arduino
@@ -505,7 +502,7 @@ part of the display where the generated time string goes is updated. Note that o
 hour is reached, the seconds counter has to be reset so that neither the minute cells of
 the display nor the 2-byte counter variable overflow.
 
-Assembled, it may look like this:
+When assembled, it may look like this:
 
 ![An LCD screen working with Arduino](images/lcd-arduino-photo.png)
 
@@ -519,20 +516,19 @@ You can try to program this winner detector:
 
 > **Capture the Flag in C++**
 >
-> Build the device and write a program for the "Capture the Flag" game that makes the
-> system work as follows:
+> Build the device and write a program for the “Capture the Flag” game that implements the following behaviour:
 >
-> - it counts the game session time (5 minutes by default, set in an interactive menu with
+> - It counts the game session time (5 minutes by default, set in an interactive menu with
 >   the display);
-> - it counts the flag holding time for each of the two teams, showing the remaining time
+> - It counts the flag holding time for each of the two teams, showing the remaining time
 >   and the time "score" of each team;
-> - it announces the winner by blinking the corresponding LED and showing the final times
+> - It announces the winner by blinking the corresponding LED and showing the final times
 >   of the teams on the display.
 
-You can learn more about a fuller version of this project on GitHub — [the HSM-Box
+You can learn more about a full version of this project on GitHub — [the HSM-Box
 project](https://github.com/dralex/hsm-box). In this implementation, the device was built
 with 2 LEDs and 2 buttons for choosing the leading team, as well as an LCD display and 3
-control buttons. The outside and the inside of the device are shown in the photos:
+control buttons. The exterior and interior of the device are shown in the photos:
 
 ![The device from the outside](images/hsm-complex-box.png)
 
@@ -695,7 +691,7 @@ void hal_display_final(int winner, int red, int green)
 }
 ```
 
-For unexpected situations, the display can show error messages:
+For unexpected situations, an error messages can be displayed:
 
 ```cpp
 void hal_display_error(const char* s)
@@ -708,16 +704,16 @@ void hal_display_error(const char* s)
 }
 ```
 
-This code shows what an LCD display can do to implement a complex user interface.
-Depending on the game state, the display lets the system show messages to the user and get
-the user's feedback on how the system works.
+This code illustrates what an LCD display can do to implement a complex user interface. 
+Depending on the game state, the display allows the system to show messages to the user and 
+receive feedback on how the system is operating.
 
-You can also look at the other source files of this project to see what the C++ language
-can do to control microcontrollers and the digital systems built on them.
+You can also examine the other source files of this project to see the capabilities of C++ 
+for controlling microcontrollers and the digital systems based on them.
 
 ## Summary
 
-In this lesson, we looked at using the C++ language to program Arduino controllers. Real
+In this lesson, we studied how the C++ language is used to program Arduino controllers. Real
 systems often use peripheral and additional devices, such as an LCD display. The lesson
 showed how these devices are built into the work of a digital controller.
 
