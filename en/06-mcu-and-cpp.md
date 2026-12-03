@@ -13,7 +13,7 @@ Arduino controller.
 
 To dive into how the Arduino controller works and to learn the basics of C++, the theoretical
 part of the lesson alone is enough. We also recommend doing the practical exercises using free
-software—the GNU/Linux operating system and the GNU compilers on the command line.
+software — the GNU/Linux operating system and the GNU compilers on the command line.
 
 ### 6.1. What is inside a microcontroller
 
@@ -26,7 +26,7 @@ the same architecture as any modern computer:
 At the heart of any controller is a bus that carries digital control signals. The bus
 connects:
 
-1.  the main digital automaton—the **processor** (CPU, *central processing unit*), which
+1.  the main digital automaton — the **processor** (CPU, *central processing unit*), which
     executes the program;
 2.  **memory**; controllers often use the so-called *Harvard architecture*, in which the
     memory for the loaded program (code) and the memory for working data (variables) are
@@ -47,21 +47,21 @@ memory and the RAM are connected to the processor separately.
 The ATmega328P controller has the following parameters that matter to an engineer or a
 programmer:
 
-- **processor word size**—8 bits, i.e. the processor operates on 8-bit numbers (registers,
+- **processor word size** — 8 bits, i.e. the processor operates on 8-bit numbers (registers,
   arithmetic operations), while AVR instructions are 16 bits long (some are 32 bits);
-- **clock frequency**—up to 20 MHz (16 MHz on the Arduino Uno board), that is, up to *20
+- **clock frequency** — up to 20 MHz (16 MHz on the Arduino Uno board), that is, up to *20
   million* operations per second;
-- **RAM size**—2 KB (2,048 bytes); that is how few memory cells are available to a running
+- **RAM size** — 2 KB (2,048 bytes); that is how few memory cells are available to a running
   program (for its variables, etc.);
-- **flash memory size**—32 KB (32,768 bytes); there is much more of this memory, and it
+- **flash memory size** — 32 KB (32,768 bytes); there is much more of this memory, and it
   stores the uploaded program with its initial parameters and the Arduino bootloader itself;
-- **input/output ports**—23 I/O lines are available for connecting external devices (20 of
+- **input/output ports** — 23 I/O lines are available for connecting external devices (20 of
   them are brought out on the Arduino Uno);
-- **analog-to-digital converter** (ADC)—the controller has 6 inputs (in the Arduino Uno
+- **analog-to-digital converter** (ADC) — the controller has 6 inputs (in the Arduino Uno
   version) where it converts the incoming analog signal (a continuously changing voltage)
   into a sequence of digital values; the converter resolution is 10 bits, i.e. the analog
   signal is turned into integers in the range from 0 to 1023;
-- **power supply**—the supported range is from 1.8 to 5.5 V; what matters to us is that on
+- **power supply** — the supported range is from 1.8 to 5.5 V; what matters to us is that on
   the I/O ports we work with voltages up to 5 V, and a high signal (`HIGH`) at a digital port
   input/output is about 5 V.
 
@@ -104,7 +104,7 @@ down into elementary instructions such as `MOV` ("put a number into a memory cel
 ("jump to the given address"), and so on. That is why programmers started to use high-level
 languages, which let them pay more attention to the program logic, and then moved on to
 visual languages, in which code is generated from diagrams. Next we will get to know the most
-popular languages for programming controllers—C and C++.
+popular languages for programming controllers — C and C++.
 
 ### 6.2. High-level programming languages. The C programming language
 
@@ -214,7 +214,7 @@ At the very beginning of the program we include the libraries we need: standard 
 input/output and math.
 
 Before the functions are defined, the constant `DAY_LIGHT` and the integer variable `timer`
-are declared. They will come in handy later. You can also see comments in the program—they
+are declared. They will come in handy later. You can also see comments in the program — they
 are marked with the symbols `/* … */` and contain explanations of the code.
 
 The first function takes an argument and simply prints text messages. The second function
@@ -299,7 +299,7 @@ written in hexadecimal notation.
 When you declare a variable in a program, the compiler substitutes the address where that
 number or string is located every time the variable is used. For example, the variable `timer`
 will have the address `0x1012` (by the way, this is exactly how you write a hexadecimal number
-in C—with the `0x` prefix). This way the programmer does not have to think about where exactly
+in C — with the `0x` prefix). This way the programmer does not have to think about where exactly
 the loader or the operating system will place the variable.
 
 In the memory of the ATmega328P microcontroller used in the Arduino Uno, data is stored from
@@ -365,7 +365,7 @@ next_number_ptr(&y);
 /* after the call, y == 6 */
 ```
 
-In the first function, the argument—an integer variable—is increased by 1. But this does not
+In the first function, the argument — an integer variable — is increased by 1. But this does not
 affect the value of the passed variable `x`, because when the function is called, the value of
 `x` is copied into the variable `a`. If we use a pointer instead, as in the second example,
 the address is copied into the function, so we can directly change the contents of the memory
@@ -457,7 +457,7 @@ into an executable file with the following command:
 $ gcc -Wall -o cleverfarm cleverfarm.c -lm
 ```
 
-The `gcc` command runs the GNU C Compiler—probably the most widely used C compiler in the
+The `gcc` command runs the GNU C Compiler — probably the most widely used C compiler in the
 world today, part of the GNU free software collection and of the GNU/Linux operating system.
 Several parameters are passed to the command:
 
@@ -505,7 +505,7 @@ Time 216: Window opened!
 ```
 
 You can see that the program starts with a couple of messages that look strange at first
-glance, and then settles into the basic sequential logic—it works correctly according to the
+glance, and then settles into the basic sequential logic — it works correctly according to the
 graph of the function we showed above.
 
 > **Question:** Why do you think the program produced this output, and how is it related to
@@ -606,7 +606,7 @@ input/output and math. In C++ the header names of the standard libraries may dif
 also notice that C++ has single-line comments marked with two slashes `//` (this kind of
 comment has also been available in C since the C99 standard).
 
-Before using objects in C++, you first need to define a class of objects—in fact, to define
+Before using objects in C++, you first need to define a class of objects — in fact, to define
 your own complex data type with the word `class` and the class name. A class can contain
 internal constants and variables as well as functions, or methods, which can access not only
 their arguments but also the constants and variables described in the class.
@@ -710,7 +710,7 @@ int main(int argc, char** argv)
 ```
 
 The state machine control code has been moved into a class description that is already
-familiar to us—`StateMachine` for the state machine. An interesting new feature here is the
+familiar to us — `StateMachine` for the state machine. An interesting new feature here is the
 `throw` construct, the C++ way of handling errors neatly, which is called exceptions. At any
 moment the program can "throw" an exception using the `throw` operator with some argument.
 This is similar to events in a state machine, which can be caught and handled at some higher
