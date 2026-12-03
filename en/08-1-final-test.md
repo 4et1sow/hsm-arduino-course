@@ -53,7 +53,7 @@ delays in an Arduino program? Choose all the correct options:
 
 ## Question 6
 
-Choose which of the programs below are state machine diagrams:
+Select which of the diagrams below are state machine diagrams:
 
 1.  ![Diagram 1](images/final-test-1.png)
 2.  ![Diagram 2](images/final-test-2.png)
@@ -74,7 +74,7 @@ door_clear.*
 
 ## Question 7
 
-Point out the errors made when creating this state machine diagram:
+Identify the errors made when creating this state machine diagram:
 
 ![Diagram with errors](images/final-test-errors.png)
 
