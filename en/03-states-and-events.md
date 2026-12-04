@@ -242,9 +242,6 @@ understand which color each of them shows at every moment.
 
 ![How the pedestrian crossing works](images/semaphore-walker.jpg)
 
-*Labels: АВТО — cars; КР — red; Ж — yellow; З — green; ПЕШ. — pedestrians; Подготовка —
-Preparation; Переход — Crossing.*
-
 A state machine diagram shows this clearly:
 
 - `No pedestrians`: green for cars, red for pedestrians.

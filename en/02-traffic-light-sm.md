@@ -195,9 +195,6 @@ the time of day changes.
 
 ![A traffic light by day and by night](images/semaphore-scheme.png)
 
-*Labels: День — Day; Ночь — Night; кр. — red; желт. — yellow; зел. — green; 1с — 1 s;
-мигает 1 раз в сек — blinks once a second.*
-
 Below, we will look at a simpler version of the traffic light, without the intermediate
 "red + yellow" mode that you can see on the streets in Russia.
 
