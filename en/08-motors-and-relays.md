@@ -4,7 +4,7 @@
 
 # 8. Controlling external devices: using motors and relays
 
-This is the final lesson of the course. In it you will reconstruct the logic of how state
+This is the final lesson of the course. In this lesson you will reconstruct the logic of how state
 machines run, practice the key concepts of state machines (process, state, event, and
 others), and connect the control of an autonomous system with the physical processes in
 the surrounding world that the system has to take into account in its work. In the
@@ -32,8 +32,8 @@ programmed on the basis of a particular view of the world or, in scientific term
 *ontology*. Depending on the ontology, a programmer may create completely different
 control programs.
 
-For example, in agriculture we can see two diametrically opposed examples that require
-very different control systems:
+For example, in agriculture we can see two diametrically opposed approaches 
+that require very different control systems:
 
 - **Industrial agriculture**, where we need to minimize the variety of living species in
   the area so that no pests or pathogenic bacteria bother the plant. Such a system is
@@ -142,7 +142,7 @@ may look for each type.
 The state changes, and certain actions start to run in the new state.
 
 For this, the state machine may use two *states* (the old behavior and the new one), and
-an *event* that causes the change of these states must be defined (possibly with a
+an *event* that triggers the change of these states must be defined (possibly with a
 condition, written in square brackets). On entry to the new state, the *commands*
 associated with this state are executed.
 
