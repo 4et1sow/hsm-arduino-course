@@ -153,7 +153,7 @@ a program in which every element has its own meaning:
 |----|----|----|----|
 | States | Rectangles with rounded corners | `Heating`, `Grilling`, `Baking`, `Door_open` | States have names that describe the behavior of the system in that state.<br>Every state machine has an initial state — the one in which the execution of the state machine begins. The initial state is marked with an arrow coming from a filled circle. |
 | Events | Placed on the transition arrows between states | `OPEN_DOOR`, `CLOSE_DOOR`, `GRILL`, `BAKE` | A change in the system and the world around it that matters to the control program.<br>There are *external events* — the ones that lead to a change of state.<br>The direction of the arrow shows FROM which state TO which state the switch happens. |
-| Actions | Written inside states after the keywords `entry/` and `exit/` (on entering and on exiting the state) | `heater_on()` \\[turn the oven on\\], `set_temperature(0)` \\[set the temperature to 0°\\], `internal_lamp_off()` \\[turn the lamp off\\] | In state diagrams, we most often meet actions performed on entering and on exiting a state. |
+| Actions | Written inside states after the keywords `entry/` and `exit/` (on entering and on exiting the state) | `heater_on()` \[turn the oven on\], `set_temperature(0)` \[set the temperature to 0°\], `internal_lamp_off()` \[turn the lamp off\] | In state diagrams, we most often meet actions performed on entering and on exiting a state. |
 
 Now, looking at the diagram with fresh eyes, let's reconstruct how the whole microwave
 works. The initial state is `Heating`; right after entering it, the state machine goes to

@@ -52,8 +52,7 @@ tens of tons, and the punched cards for calculations were changed by hand by typ
 
 Today, powerful laptops weigh about two kilograms, are easy to carry, and run on battery
 for more than ten hours. These changes became possible because components became many
-times smaller. For example, modern transistors are smaller than a human erythrocyte — red
-blood cell.
+times smaller. For example, modern transistors are smaller than a human erythrocyte (red blood cell).
 
 ![A personal computer—a laptop](images/notebook.png)
 
