@@ -161,16 +161,11 @@ Let's draw a sketch for our task that answers these questions:
 
 ![LED modes](images/led.jpg)
 
-*Labels: ВЫКЛ — Off; ВКЛ — On; 1с — 1 s.*
-
 The LED works in two modes—when it is off and when it is on, and it switches between them
 once a second. Now we need to turn this sketch into a stricter diagram, which is drawn
 according to certain rules:
 
 ![Two LED states](images/led-states.jpg)
-
-*Labels: ВЫКЛ — Off; ВКЛ — On; entry / выключить светодиод — entry / turn the LED off;
-entry / включить светодиод — entry / turn the LED on.*
 
 Operating modes are shown as rectangles with rounded corners, and the commands inside are
 written in the format `entry/` (on entry) and `turn the LED off/on`.
