@@ -178,10 +178,7 @@ of the LED! In state machine diagrams, events are placed on the arrows. We have 
 an entry marker (the so-called initial pseudostate) to the diagram—a filled circle whose
 arrow shows which mode the device starts in.
 
-![A simple state machine diagram drawn by hand](images/simple-led.jpg)
 
-*Labels: ВЫКЛ — Off; ВКЛ — On; entry / выключить светодиод — entry / turn the LED off;
-entry / включить светодиод — entry / turn the LED on; 1с — 1 s.*
 
 ![A simple state machine diagram](diagrams/1/simple-diod.svg)
 

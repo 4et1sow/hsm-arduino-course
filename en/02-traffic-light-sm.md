@@ -205,12 +205,6 @@ state is divided into three more states by the LED colors — `Red`, `Yellow`, a
 The simplest event to switch between day and night can be a button press. Drawing all of
 this on paper, we get the following diagram:
 
-![Hand-drawn state machine diagram for the traffic light](images/semaphore-hsm-drawing.png)
-
-*Labels: ДЕНЬ — DAY; НОЧЬ — NIGHT; КРАСНЫЙ — Red; ЖЕЛТЫЙ — Yellow; ЗЕЛЕНЫЙ — Green;
-ВЫКЛ — Off; вход / вкл (кр) — entry / on(RED); вход / вкл (жел) — entry / on(YEL);
-вход / вкл (зел) — entry / on(GRN); выход / выкл — exit / off; вход / выкл — entry / off;
-1с — 1 s; КНОПКА_НАЖАТА — BUTTON_PRESSED.*
 
 ![State machine diagram for the traffic light](diagrams/2/semaphore-hierarchy.svg)
 
@@ -231,12 +225,6 @@ For state machines, hierarchy plays an important role — it makes it possible t
 would have to draw an extra transition from each of the day states, which would clutter
 the diagram a lot:
 
-![Hand-drawn state machine diagram for the traffic light, without hierarchy](images/semaphore-hsm-drawing-2.jpg)
-
-*Labels: КРАСНЫЙ — Red; ЖЕЛТЫЙ — Yellow; ЗЕЛЕНЫЙ — Green; Желтый-ночь — Yellow-night;
-ВЫКЛ — Off; вход / вкл (кр) — entry / on(RED); вход / вкл (жел) — entry / on(YEL);
-вход / вкл (зел) — entry / on(GRN); выход / выкл — exit / off; вход / выкл — entry / off;
-1с — 1 s; КНОПКА_НАЖАТА — BUTTON_PRESSED.*
 
 ![State machine diagram for the traffic light, without hierarchy](diagrams/2/semaphore.svg)
 

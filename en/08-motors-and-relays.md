@@ -299,13 +299,6 @@ such component — how then can we start the pump using a relay?
 
 An example of a simple diagram for the pump:
 
-![Hand-drawn diagram for the pump](images/pump-diagram.jpg)
-
-*Labels: ВЫКЛ — Off; ВКЛ — On; ВХОД / НАСОС_ВЫКЛ — entry / pump_off; ВХОД / НАСОС_ВКЛ —
-entry / pump_on; КНОПКА_ЗАЖАТА — BUTTON_HELD; КНОПКА_ОТЖАТА — BUTTON_RELEASED.*
-
-Alternatively, the diagram can be drawn as follows:
-
 ![Diagram for the pump](diagrams/8/pump.svg)
 
 For this we will use a *digital output* on which we will control the voltage. When the
@@ -313,14 +306,6 @@ voltage is high (HIGH), the contact inside the relay snaps shut, letting the cur
 to the motor and the pump — watering takes place. Conversely, when the voltage is low
 (LOW), the relay stays in place and no current flows — the pump does not work. The updated
 diagram looks like this:
-
-![Hand-drawn diagram for voltage control](images/pump-power-diagram.jpg)
-
-*Labels: ВКЛ — On; ВЫКЛ — Off; ВХОД / НАПРЯЖЕНИЕ_HIGH — entry / voltage_HIGH; ВХОД /
-НАПРЯЖЕНИЕ_LOW — entry / voltage_LOW; КНОПКА_ЗАЖАТА — BUTTON_HELD; КНОПКА_ОТЖАТА —
-BUTTON_RELEASED.*
-
-Alternatively, the diagram can be drawn as follows:
 
 ![Diagram for voltage control](diagrams/8/pump-power.svg)
 
