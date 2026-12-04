@@ -423,6 +423,8 @@ up an LED strip, change the fan speed, or start a motor.
 
 ![Choosing the PWM component](images/cybide-pwm-component.png)
 
+*Labels: ШИМ — PWM; Это широтно-импульсная модуляция — This is pulse-width modulation; Она используется для регулирования напряжения на пинах — It is used to regulate the voltage on the pins; Это позволяет управлять яркостью светодиодов, скоростью вращения моторов и т.д. — This allows controlling the brightness of LEDs, the rotation speed of motors, etc.*
+
 ###### Sending commands
 
 The Servo component (*Сервопривод*) also has a pulse width, but here it is set in
@@ -433,6 +435,8 @@ arrives, the servo must turn to 0 degrees, and if a long 2400-microsecond one ar
 must turn to 180 degrees.
 
 ![Choosing the Servo component](images/cybide-servo-component.png)
+
+*Labels: Сервопривод — Servo; Компонент для взаимодействия с сервоприводом — Component for interacting with a servo; Параметры — Parameters; Пин [pin] — Pin [pin]; Мин. угол [min] — Min. angle [min]; Макс. угол [max] — Max. angle [max]; Рекомендуемое значение: 544 — Recommended value: 544; Рекомендуемое значение: 2400 — Recommended value: 2400.*
 
 Thus, ordinary PWM delivers power, while servo PWM carries information about the exact
 angle of rotation. The first is used in simple devices that control intensity — brighter,
