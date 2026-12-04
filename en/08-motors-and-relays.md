@@ -467,7 +467,7 @@ context of applied tasks.
 
 Let us solve the following task:
 
-> **Watering at the press of a button**
+> **Watering on a button press**
 >
 > Write a program for a greenhouse in which watering is done when a button is pressed.
 > Build a prototype of this greenhouse using an Arduino microcontroller.
