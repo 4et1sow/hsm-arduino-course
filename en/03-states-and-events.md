@@ -86,10 +86,10 @@ child states, `Approach` and `Cleaning`.
 
 Let's reconstruct how the whole robot vacuum cleaner works. The program starts in the
 `Searching for debris` state, where the robot activates its sensor and looks for the
-debris nearest to it. When debris is found (the `Sensor.TargetAcquired` event), the
+debris nearest to it. When debris is found (the `Sensor.TargetAcquired` trigger), the
 program goes to the `Approach` state, in which the robot moves toward the detected target.
 As soon as the robot is close enough to the debris to pick it up, the
-`Vacuum.TargetInRange` event is raised, and the program goes to the `Cleaning` state,
+`Vacuum.TargetInRange` trigger is raised, and the program goes to the `Cleaning` state,
 where the debris is cleaned up. As soon as the debris is removed, the program returns to
 where it started.
 
@@ -134,7 +134,10 @@ behavior of an autonomous system in an environment that is not known in advance.
 names are often phrased as a completed action — for example, `target lost`, `timer
 expired`, `door opened`, and so on.
 
-It is important that two transitions with the same event cannot leave one state without
+From now onwards, "events" which lead to the change of state - related to occuring transition - 
+are called "triggers", folowwing the naming rules in UML 2.5.1.
+
+It is important that two transitions with the same trigger cannot leave one state without
 mutually exclusive conditions; otherwise, the state machine would end up in an undefined
 state. The exception is transitions with *guard conditions*, which resolve this conflict
 and will be discussed later.
@@ -149,7 +152,7 @@ state the program goes when the event occurs.
 
 As an example, let's go back to the diagram of the robot vacuum cleaner. All transitions
 in this program are external — they are drawn as arrows and lead to a change of state. For
-example, the transition on the `Sensor.TargetAcquired` event changes the state from
+example, the transition on the `Sensor.TargetAcquired` trigger changes the state from
 `Searching for debris` to `Approach`.
 
 ![Diagram for the robot vacuum cleaner](diagrams/3/simple-hoover-sm.svg)
@@ -159,7 +162,7 @@ example, the transition on the `Sensor.TargetAcquired` event changes the state f
 Internal transitions, in turn, make it possible to perform actions without changing the
 current state. For example, when you need to change the color of the bulb in a smart lamp,
 it is inconvenient to create a separate state. It is sensible to put the color change into
-the `On` state as an internal transition on the `ColorSwitchChanged` event.
+the `On` state as an internal transition on the `ColorSwitchChanged` trigger.
 
 An example of a smart lamp:
 
@@ -329,9 +332,9 @@ Then create the following program:
 
 | **State** | **Explanation** |
 |----|:---|
-| `No pedestrians` | Cars always get green, pedestrians get red (on entry, we turn on the corresponding LEDs).<br>The transition to the next state happens on the `PedestrianButton.Click` (*КнопкаПешехода.Клик*) event |
-| `Pedestrian waiting` | Consists of two child states:<br>• `Green blinking`: on entry, the green (car) LED blinks and the timer is started for 3 seconds; on exit, we turn the LED off.<br>• `Yellow`: on entry, we turn on the yellow (car) LED; on exit, we turn it off.<br>The transition to the next state happens on the `Timer.Timeout` (*Таймер.Тайм-аут*) event (because timers are periodic — they fire once per the set interval unless they are stopped).<br>On exiting the state, we turn off the red (pedestrian) LED and reset the timer. |
-| `Pedestrian may cross` | Cars get red, pedestrians get green. In addition, we start the timer for 20 seconds. On exit, we turn off the lit colors and stop the timer. <br>The transition to the initial state happens on the `Timer.Timeout` event |
+| `No pedestrians` | Cars always get green, pedestrians get red (on entry, we turn on the corresponding LEDs).<br>The transition to the next state happens on the `PedestrianButton.Click` (*КнопкаПешехода.Клик*) trigger |
+| `Pedestrian waiting` | Consists of two child states:<br>• `Green blinking`: on entry, the green (car) LED blinks and the timer is started for 3 seconds; on exit, we turn the LED off.<br>• `Yellow`: on entry, we turn on the yellow (car) LED; on exit, we turn it off.<br>The transition to the next state happens on the `Timer.Timeout` (*Таймер.Тайм-аут*) trigger (because timers are periodic — they fire once per the set interval unless they are stopped).<br>On exiting the state, we turn off the red (pedestrian) LED and reset the timer. |
+| `Pedestrian may cross` | Cars get red, pedestrians get green. In addition, we start the timer for 20 seconds. On exit, we turn off the lit colors and stop the timer. <br>The transition to the initial state happens on the `Timer.Timeout` trigger |
 
 ## Summing up
 

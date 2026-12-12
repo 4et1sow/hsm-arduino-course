@@ -73,7 +73,7 @@ The structure of the controller looks complicated at first glance, but the contr
 in a rather simple way. If we look inside the central processor, we will see that at each
 moment of time (in electronics this is called a *clock cycle*; cycles follow each other at the
 clock frequency, see above) the next instruction, called *machine code*, is fed to the input
-of the central processor and decoded. The individual 0s and 1s of this code trigger various
+of the central processor and decoded. The individual 0s and 1s of this code set off various
 actions inside the processor and, most importantly, change its *state*. For example, as a
 result of one instruction the processor sends an address over the bus and waits for the value
 of the memory cell at that address to appear on the bus. As a result of another instruction

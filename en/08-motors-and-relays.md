@@ -566,7 +566,7 @@ A simple version of the program has four states:
 - `Medium`: on entry, the `PWM` component performs the `Set (153)` action;
 - `Brightest`: on entry, the `PWM` component performs the `Set (255)` action.
 
-The transitions between the states happen on the `Button.Click` (*Кнопка.Клик*) event.
+The transitions between the states happen on the `Button.Click` (*Кнопка.Клик*) trigger.
 
 The final diagram in Cyberiada IDE may look like this:
 

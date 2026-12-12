@@ -66,7 +66,7 @@ point of view of state management: we finish all the actions in the old state so
 new one we can perform completely new commands.
 
 There is even a third way to structure this diagram, where the lamp is turned off not inside
-the states, but on the transition after the `ButtonOFF` event.
+the states, but on the transition after the `ButtonOFF` trigger.
 
 ![Lamp diagram 3](diagrams/4/lamp-3.svg)
 
@@ -94,7 +94,7 @@ monitoring the light level.
 
 ![Lamp diagram 4](diagrams/4/lamp-4.svg)
 
-To do this, the transition between the states will happen on the `TIMER_30MIN` event with
+To do this, the transition between the states will happen on the `TIMER_30MIN` trigger with
 the guard conditions `light_level > 30%` and `light_level < 30%`. This means that every 30
 minutes the system checks the outside light level. When it rises above 30% (day comes), the
 lighthouse turns off, and when it drops below (night comes), the lighthouse turns on. If the

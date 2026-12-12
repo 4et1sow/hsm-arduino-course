@@ -98,7 +98,7 @@ Identify the errors made when creating this state machine diagram:
   - wrong shape of the choice pseudostate (it must be a diamond);
   - no incoming transition to the choice pseudostate;
   - the transitions leaving the choice pseudostate must have guard conditions;
-  - a conflict between two transitions on the `NUMBER_NOT_IN_DB` event: the transition is
+  - a conflict between two transitions on the `NUMBER_NOT_IN_DB` trigger: the transition is
     ambiguous;
   - the recommendation to use capital letters for naming events, not actions (as in the
     diagram), is violated.

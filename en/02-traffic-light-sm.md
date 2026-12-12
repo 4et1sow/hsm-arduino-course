@@ -152,7 +152,7 @@ a program in which every element has its own meaning:
 | **Element** | **What does it look like in the program?** | **Example in the program** | **Features** |
 |----|----|----|----|
 | States | Rectangles with rounded corners | `Heating`, `Grilling`, `Baking`, `Door_open` | States have names that describe the behavior of the system in that state.<br>Every state machine has an initial state — the one in which the execution of the state machine begins. The initial state is marked with an arrow coming from a filled circle. |
-| Events | Placed on the transition arrows between states | `OPEN_DOOR`, `CLOSE_DOOR`, `GRILL`, `BAKE` | A change in the system and the world around it that matters to the control program.<br>There are *external events* — the ones that lead to a change of state.<br>The direction of the arrow shows FROM which state TO which state the switch happens. |
+| Events (triggers) | Placed on the transition arrows between states | `OPEN_DOOR`, `CLOSE_DOOR`, `GRILL`, `BAKE` | A change in the system and the world around it that matters to the control program.<br>There are *triggers* — events hat lead to a change of state.<br>The direction of the arrow shows FROM which state TO which state the switch happens. |
 | Actions | Written inside states after the keywords `entry/` and `exit/` (on entering and on exiting the state) | `heater_on()` \[turn the oven on\], `set_temperature(0)` \[set the temperature to 0°\], `internal_lamp_off()` \[turn the lamp off\] | In state diagrams, we most often meet actions performed on entering and on exiting a state. |
 
 Now, looking at the diagram with fresh eyes, let's reconstruct how the whole microwave
@@ -202,7 +202,7 @@ Below, we will look at a simpler version of the traffic light, without the inter
 
 From the system description, we can identify two big states — `Day` and `Night`. The `Day`
 state is divided into three more states by the LED colors — `Red`, `Yellow`, and `Green`.
-The simplest event to switch between day and night can be a button press. Drawing all of
+The simplest trigger to switch between day and night can be a button press. Drawing all of
 this on paper, we get the following diagram:
 
 
@@ -220,7 +220,7 @@ subordinate to higher ones**.
 
 For state machines, hierarchy plays an important role — it makes it possible to implement
 **generalized behavior**. For example, it lets the program go to the `Night` state on the
-`BUTTON_PRESSED` event no matter which of the child states of `Day` — `Red`, `Yellow`, or
+`BUTTON_PRESSED` trigger no matter which of the child states of `Day` — `Red`, `Yellow`, or
 `Green` — the program was in before. If we decided to draw the diagram without hierarchy, we
 would have to draw an extra transition from each of the day states, which would clutter
 the diagram a lot:
@@ -296,7 +296,7 @@ The state machine for the day mode:
 
 | **State** | **Explanation** |
 |----|----|
-| "Night mode" | If the button was pressed, we go to the `Night mode` state, which has two child states:<br>• the yellow LED lit<br>• the LED turned off<br>The transition between them happens on the `Timer.Timeout` (*Таймер.Тайм-аут*) event. On exit, we stop the timer. <br>Note that we already built a similar program in the previous lesson.|
+| "Night mode" | If the button was pressed, we go to the `Night mode` state, which has two child states:<br>• the yellow LED lit<br>• the LED turned off<br>The transition between them happens on the `Timer.Timeout` (*Таймер.Тайм-аут*) trigger. On exit, we stop the timer. <br>Note that we already built a similar program in the previous lesson.|
 
 The state machine for the night mode:
 
