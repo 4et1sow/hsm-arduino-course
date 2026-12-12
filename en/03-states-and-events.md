@@ -134,7 +134,7 @@ behavior of an autonomous system in an environment that is not known in advance.
 names are often phrased as a completed action — for example, `target lost`, `timer
 expired`, `door opened`, and so on.
 
-From now onwards, "events" which lead to the change of state - related to occuring transition - 
+In this course "events" which lead to the change of state - related to occuring transition - 
 are called "triggers", folowwing the naming rules in UML 2.5.1.
 
 It is important that two transitions with the same trigger cannot leave one state without
