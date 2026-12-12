@@ -131,7 +131,7 @@ flexible — event-driven — programming paradigm.
 
 State machines are one of the common implementations of the event-driven paradigm. The
 name itself reveals the logic of this approach — we give the machine (a device or a system)
-**states** that it can be in and *switch* between. This means that we need to find
+**states** that it can be in and *transition* between. This means that we need to find
 *special operating modes* in the work of the system: in each of them, the system reacts
 to events differently or performs actions typical of that mode. For example, for frying
 eggs we can identify two big states — "Preparation" and "Frying". The first one will
@@ -152,7 +152,7 @@ a program in which every element has its own meaning:
 | **Element** | **What does it look like in the program?** | **Example in the program** | **Features** |
 |----|----|----|----|
 | States | Rectangles with rounded corners | `Heating`, `Grilling`, `Baking`, `Door_open` | States have names that describe the behavior of the system in that state.<br>Every state machine has an initial state — the one in which the execution of the state machine begins. The initial state is marked with an arrow coming from a filled circle. |
-| Events (triggers) | Placed on the transition arrows between states | `OPEN_DOOR`, `CLOSE_DOOR`, `GRILL`, `BAKE` | A change in the system and the world around it that matters to the control program.<br>There are *triggers* — events hat lead to a change of state.<br>The direction of the arrow shows FROM which state TO which state the switch happens. |
+| Events (triggers) | Placed on the transition arrows between states | `OPEN_DOOR`, `CLOSE_DOOR`, `GRILL`, `BAKE` | A change in the system and the world around it that matters to the control program.<br>There are *triggers* — events hat lead to a change of state.<br>The direction of the arrow shows FROM which state TO which state the transition happens. |
 | Actions | Written inside states after the keywords `entry/` and `exit/` (on entering and on exiting the state) | `heater_on()` \[turn the oven on\], `set_temperature(0)` \[set the temperature to 0°\], `internal_lamp_off()` \[turn the lamp off\] | In state diagrams, we most often meet actions performed on entering and on exiting a state. |
 
 Now, looking at the diagram with fresh eyes, let's reconstruct how the whole microwave
@@ -202,7 +202,7 @@ Below, we will look at a simpler version of the traffic light, without the inter
 
 From the system description, we can identify two big states — `Day` and `Night`. The `Day`
 state is divided into three more states by the LED colors — `Red`, `Yellow`, and `Green`.
-The simplest trigger to switch between day and night can be a button press. Drawing all of
+The simplest trigger of transition between day and night can be a button press. Drawing all of
 this on paper, we get the following diagram:
 
 
@@ -288,7 +288,7 @@ Then create the following program:
 
 | **State** | **Explanation** |
 |----|:---|
-| "Day mode" | The `Day mode` state is the initial one; in it, the program switches in turn between the following child states:<br>• the red LED lit<br>• the red and yellow LEDs lit<br>• the green LED lit<br>• the yellow LED lit. On exit, we stop the timer. |
+| "Day mode" | In the initial `Day mode` state, the program transitions sequentially between the following child states:<br>• the red LED lit<br>• the red and yellow LEDs lit<br>• the green LED lit<br>• the yellow LED lit. On exit, we stop the timer. |
 
 The state machine for the day mode:
 

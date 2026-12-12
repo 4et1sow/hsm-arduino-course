@@ -16,7 +16,7 @@ practical part we will build a prototype of a greenhouse that waters its plants.
 
 In the previous lessons (see [Lesson 6 "How a microcontroller works. The C++ language for
 programming microcontrollers"](06-mcu-and-cpp.md)), we used the smart greenhouse as an
-example for writing a simple program that switches between the day and night modes.
+example for writing a simple program that transitions between the day and night modes.
 However, growing crops properly requires a much more complex system made of various
 autonomous modules, each with its own function: measuring the environment, controlling
 pumps, and so on.
@@ -259,7 +259,7 @@ The figure shows an example of automated watering in the real world:
 
 For automated watering we need two technical components: a pump that pumps water from a
 storage tank and a relay. The relay is one of the oldest electrical devices. It is based
-on a coil with a magnet that can move thanks to the electromagnetic effect and switch
+on a coil with a magnet that can move thanks to the electromagnetic effect and transition
 between two states.
 
 The figure shows how a relay works:

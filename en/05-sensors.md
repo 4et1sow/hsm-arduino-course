@@ -73,15 +73,15 @@ quantity (measured in lux), while "day" or "night" as an operating mode is a *bi
 parameter (a strict choice between two options), and it becomes unclear how to match them:
 at what lux value should the program switch the time of day?
 
-Therefore, to switch correctly between the operating modes, we have to set a
+Therefore, to transition correctly between the operating modes, we have to set a
 **threshold** — a value of the measured characteristic; when the value crosses it, the program
 clearly decides what time of day it is.
 
 ![Light level graph and the threshold light level](images/threshold.png)
 
 For example, when the light level drops to 50% of normal, we will consider that dusk has
-fallen, and the system should switch to the night mode. Conversely, when the value rises
-above the threshold of 50% of normal, the system should switch to the "Day" mode.
+fallen, and the system should transition to the night mode. Conversely, when the value rises
+above the threshold of 50% of normal, the system should transition to the "Day" mode.
 
 One of the simplest sensors for detecting the light level is the **photoresistor**. The main
 feature of a photoresistor is that its resistance changes with the ambient light: the darker
@@ -226,14 +226,14 @@ state to state. This may be caused by **contact bounce**.
 > Answer the following questions:
 >
 > - Does the program use an analog or a digital input? What makes you think so?
-> - What are the conditions for switching between the "Off" and "On" states?
+> - What are the conditions for transition between the "Off" and "On" states?
 >
 > ![Diagram of a chain of 4 LEDs](images/4leds-diagram.png)
 >
-> The program uses a *digital* input, as the switching conditions show. Remember that a
+> The program uses a *digital* input, as the transition conditions show. Remember that a
 > digital input has two levels — `HIGH` (1) and `LOW` (0) — and a change between them (a change
-> of the voltage level) switches the states. Since this is the only transition condition,
-> the fast switching of the states is caused precisely by the signal jumping between these
+> of the voltage level) changes the states. Since this is the only transition condition,
+> the fast transitioning of the states is caused precisely by the signal jumping between these
 > levels. This effect is called **bounce**.
 
 **Bounce** is caused by the elastic rebound of mechanical contacts when they hit each other.
@@ -251,10 +251,10 @@ oscillations — an *oscilloscope*.
 *The bounce effect in the oscilloscope data*
 
 On the graph, you can see a picket fence of chaotic pulses (the signal jumps up and down
-many times). This is exactly what causes the abrupt switching between states.
+many times). This is exactly what causes the abrupt transitioning between states.
 
 Imagine what would happen if complex systems with many states — for example, a washing
-machine or a microwave — switched their states at random. This could lead to extremely
+machine or a microwave — transition between the states at random. This could lead to extremely
 dangerous situations. That is why it is important to *suppress* bounce.
 
 #### Ways to fight bounce
