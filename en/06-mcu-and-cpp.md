@@ -276,7 +276,7 @@ the program if the variable `timer` keeps growing. By comparing the result of th
 night.
 
 > **Question:** Examine the light graph simulated in the program. How many times will the state
-> machine go from the "Day" state to the "Night" state during 300 seconds of the program's
+> machine go from the "`Day`" state to the "`Night`" state during 300 seconds of the program's
 > operation?
 
 If we redraw the state machine diagram using the functions we have written, we get the
@@ -762,3 +762,4 @@ language to control the Arduino controller.
   (Russian edition).
 - B. Stroustrup. *Programming: Principles and Practice Using C++*. Moscow: Williams, 2015
   (Russian edition).
+
