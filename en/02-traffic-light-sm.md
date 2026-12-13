@@ -184,6 +184,7 @@ mistakes is useful :)
 
 #### Step 1. How the system works
 
+<!-- В этом параграфе и далее по уроку в оригинале - "режимы" -->
 As discussed in the previous lesson, the first thing to do is to draw a scheme of how the
 system being programmed should work.
 
@@ -276,8 +277,8 @@ digital diagram.
 Open the Cyberiada IDE editor and create a new file for the "Arduino UNO" platform. Add
 the necessary components to the program:
 
-- a Timer (*Таймер*) for the day mode;
-- a Timer for the night mode;
+- a Timer (*Таймер*) for the day state;
+- a Timer for the night state;
 - a red LED (*Светодиод*) (do not forget to choose the pin the LED will be connected to);
 - a yellow LED (do not forget to choose the pin the LED will be connected to);
 - a green LED (do not forget to choose the pin the LED will be connected to);

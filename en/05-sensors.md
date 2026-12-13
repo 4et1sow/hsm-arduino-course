@@ -79,6 +79,7 @@ clearly decides what time of day it is.
 
 ![Light level graph and the threshold light level](images/threshold.png)
 
+<!-- Опять mode как режим -->
 For example, when the light level drops to 50% of normal, we will consider that dusk has
 fallen, and the system should transition to the night mode. Conversely, when the value rises
 above the threshold of 50% of normal, the system should transition to the "Day" mode.

@@ -172,6 +172,7 @@ written in the format `entry/` (on entry) and `turn the LED off/on`.
 > **Question:** Compare the sketch and the diagram—what is the diagram missing to match the
 > task?
 
+<!-- В оригинале - "смена режима", "режим" -->
 The condition for changing the mode is missing—an explanation of when to change the state
 of the LED! In state machine diagrams, events are placed on the arrows. We have also added
 an entry marker (the so-called initial pseudostate) to the diagram—a filled circle whose
