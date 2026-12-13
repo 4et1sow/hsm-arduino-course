@@ -523,9 +523,9 @@ the digital input (equal to one), a transition back to the `On` state is made.
 On the `Timeout` event of the `Long timer` component, a transition to the next state, `Off`,
 is made.
 
-##### Stage 6: Transition events
+##### Stage 6: Transition events (triggers)
 
-Create the transition events:
+Create the transition events (triggers):
 
 ![Diagram with the transitions](images/shiftreg-diagram-7.png)
 
@@ -553,7 +553,7 @@ The parameter of the write action that prints the variable:
 
 *Labels: Выберите действие — Choose action; Вывод с переносом — Print with newline; Параметры — Parameters; Данные — Data; Цифровой ввод — Digital input; Напряжение — Voltage; Закрыть — Close; Сохранить — Save.*
 
-In the parent state `Switching with filter`, on the `Change` event (*Изменение*) of the
+In the parent state `Switching with filter`, on the `Change` trigger (*Изменение*) of the
 `Digital input` component, add:
 
 - component `Serial port` — action `Print with newline` (*Вывод с переносом*) — parameter
