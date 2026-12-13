@@ -288,9 +288,9 @@ Now the left panel should show the added components:
 
 The program will have two states (or modes)—when the LED is not lit and when it is lit. To
 create the first state, double-click an empty spot on the screen. Then click the pencil
-icon in the right corner of the new state and rename the state to `'Off'`.
+icon in the right corner of the new state and rename the state to "`Off`".
 
-![The `'Off'` state](images/led-state-off.png)
+![The "`Off`" state](images/led-state-off.png)
 
 Now add the action that turns the LED off: double-click the state and press **+**.
 
@@ -308,20 +308,20 @@ Timer component, the **Start** action (*Старт*), the **Interval** (*Инт�
 After choosing the actions you need, press the **Save** (*Сохранить*) and **Close**
 (*Закрыть*) buttons.
 
-![The `'Off'` state with actions](images/led-state-off+actions.png)
+![The "`Off`" state with actions](images/led-state-off+actions.png)
 
-In the same way, create the `'On'` state and add only the command that turns the LED on
+In the same way, create the "`On`" state and add only the command that turns the LED on
 (**Turn on**, *Зажечь*). We do not start the timer again, because in the Cyberiada IDE the
 timer is periodic—it is enough to start it only once, and then it fires every chosen
 interval.
 
-![The `'On'` state](images/led-state-on.png)
+![The "`On`" state](images/led-state-on.png)
 
 #### Step 3. Connecting the states with transitions
 
 Now let's set the rules for switching between the two states—transitions with events.
-Click the `'Off'` state, drag the white plus at the bottom, and pull the arrow to the
-`'On'` state. In the window that appears (**Transition editor**, *Редактор перехода*),
+Click the "`Off`" state, drag the white plus at the bottom, and pull the arrow to the
+"`On`" state. In the window that appears (**Transition editor**, *Редактор перехода*),
 choose the Timer component and the **Timeout** event (*Тайм-аут*); you do NOT need to add
 conditions or actions. Press the Save button.
 
@@ -329,7 +329,7 @@ conditions or actions. Press the Save button.
 
 ![The first timer transition](images/led-transition-1.png)
 
-Add the same transition from the `'On'` state to the `'Off'` state.
+Add the same transition from the "`On`" state to the "`Off`" state.
 
 ![The second timer transition](images/led-transition-2.png)
 
