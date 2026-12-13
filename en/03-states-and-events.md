@@ -135,7 +135,7 @@ names are often phrased as a completed action — for example, `target lost`, `t
 expired`, `door opened`, and so on.
 
 In this course "events" which lead to the change of state - related to occuring transition - 
-are called "triggers", folowwing the naming rules in UML 2.5.1.
+are called "triggers", following the naming rules in UML 2.5.1.
 
 It is important that two transitions with the same trigger cannot leave one state without
 mutually exclusive conditions; otherwise, the state machine would end up in an undefined
