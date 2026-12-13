@@ -118,8 +118,8 @@ state at each level of the hierarchy.**
 >
 > Note that the "`Waiting`" state is empty: nothing happens in it — adding commands is not
 > required. In the other states, though, you can describe the commands in more detail if
-> you like — for example, split the `dance` command into `jump left` and `jump
-> right`. However, it is important to note that these are separate commands: there is no
+> you like — for example, split the "`dance`" command into "`jump left`" and "`jump
+> right`". However, it is important to note that these are separate commands: there is no
 > point in making them separate states, because they are one-time actions, not a process.
 
 ### 3.3. Events
@@ -131,8 +131,8 @@ modes. Hence the name of this programming approach — event-driven.
 Events are changes in the system and the world around it that matter to the control
 program. They set the dynamics of the program and make it possible to reflect the complex
 behavior of an autonomous system in an environment that is not known in advance. Event
-names are often phrased as a completed action — for example, `target lost`, `timer
-expired`, `door opened`, and so on.
+names are often phrased as a completed action — for example, "`target lost`", "`timer
+expired`", "`door opened`", and so on.
 
 In this course "events" which lead to the change of state - related to occuring transition - 
 are called "triggers", following the naming rules in UML 2.5.1.
@@ -162,7 +162,7 @@ example, the transition on the `Sensor.TargetAcquired` trigger changes the state
 Internal transitions, in turn, make it possible to perform actions without changing the
 current state. For example, when you need to change the color of the bulb in a smart lamp,
 it is inconvenient to create a separate state. It is sensible to put the color change into
-the "`On`" state as an internal transition on the `ColorSwitchChanged` trigger.
+the "`On`" state as an internal transition on the "`ColorSwitchChanged`" trigger.
 
 An example of a smart lamp:
 
@@ -189,8 +189,8 @@ if any, can be given in parentheses.
 >
 > ![Simple state machine diagram for a dog](images/dog-sleeps.png)
 >
-> The most logical events linking the sleeping and awake states are `Woke up` and
-> `Fell asleep`.
+> The most logical events linking the sleeping and awake states are "`Woke up`" and
+> "`Fell asleep`".
 >
 > ![Simple state machine diagram with transitions for a dog](images/dog-sleeps-transitions.png)
 >
@@ -214,10 +214,10 @@ if any, can be given in parentheses.
 > meets on the street — the main thing is that these events do not change the essence of
 > the walk state. Examples of such events could be:
 >
-> - `tree_detected` — sniff it;
-> - `owner_took_out_a_treat` — follow a command;
-> - `owner_threw_the_ball` — bring the ball back;
-> - `other_dog_detected` — play with it;
+> - "`tree_detected`" — sniff it;
+> - "`owner_took_out_a_treat`" — follow a command;
+> - "`owner_threw_the_ball`" — bring the ball back;
+> - "`other_dog_detected`" — play with it;
 > - and so on.
 
 ### 3.4. Programming a system of traffic lights
@@ -332,9 +332,9 @@ Then create the following program:
 
 | **State** | **Explanation** |
 |----|:---|
-| "`No pedestrians`" | Cars always get green, pedestrians get red (on entry, we turn on the corresponding LEDs).<br>The transition to the next state happens on the `PedestrianButton.Click` (*КнопкаПешехода.Клик*) trigger |
-| "`Pedestrian waiting`" | Consists of two child states:<br>• "`Green blinking`": on entry, the green (car) LED blinks and the timer is started for 3 seconds; on exit, we turn the LED off.<br>• "`Yellow`": on entry, we turn on the yellow (car) LED; on exit, we turn it off.<br>The transition to the next state happens on the `Timer.Timeout` (*Таймер.Тайм-аут*) trigger (because timers are periodic — they fire once per the set interval unless they are stopped).<br>On exiting the state, we turn off the red (pedestrian) LED and reset the timer. |
-| "`Pedestrian may cross`" | Cars get red, pedestrians get green. In addition, we start the timer for 20 seconds. On exit, we turn off the lit colors and stop the timer. <br>The transition to the initial state happens on the `Timer.Timeout` trigger |
+| "`No pedestrians`" | Cars always get green, pedestrians get red (on entry, we turn on the corresponding LEDs).<br>The transition to the next state happens on the "`PedestrianButton.Click`" (*КнопкаПешехода.Клик*) trigger |
+| "`Pedestrian waiting`" | Consists of two child states:<br>• "`Green blinking`": on entry, the green (car) LED blinks and the timer is started for 3 seconds; on exit, we turn the LED off.<br>• "`Yellow`": on entry, we turn on the yellow (car) LED; on exit, we turn it off.<br>The transition to the next state happens on the "`Timer.Timeout`" (*Таймер.Тайм-аут*) trigger (because timers are periodic — they fire once per the set interval unless they are stopped).<br>On exiting the state, we turn off the red (pedestrian) LED and reset the timer. |
+| "`Pedestrian may cross`" | Cars get red, pedestrians get green. In addition, we start the timer for 20 seconds. On exit, we turn off the lit colors and stop the timer. <br>The transition to the initial state happens on the "`Timer.Timeout`" trigger |
 
 ## Summing up
 
