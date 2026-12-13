@@ -151,18 +151,18 @@ a program in which every element has its own meaning:
 
 | **Element** | **What does it look like in the program?** | **Example in the program** | **Features** |
 |----|----|----|----|
-| States | Rectangles with rounded corners | `Heating`, `Grilling`, `Baking`, `Door_open` | States have names that describe the behavior of the system in that state.<br>Every state machine has an initial state — the one in which the execution of the state machine begins. The initial state is marked with an arrow coming from a filled circle. |
+| States | Rectangles with rounded corners | "`Heating`", "`Grilling`", "`Baking`", "`Door open`" | States have names that describe the behavior of the system in that state.<br>Every state machine has an initial state — the one in which the execution of the state machine begins. The initial state is marked with an arrow coming from a filled circle. |
 | Events (triggers) | Placed on the transition arrows between states | `OPEN_DOOR`, `CLOSE_DOOR`, `GRILL`, `BAKE` | A change in the system and the world around it that matters to the control program.<br>There are *triggers* — events hat lead to a change of state.<br>The direction of the arrow shows FROM which state TO which state the transition happens. |
 | Actions | Written inside states after the keywords `entry/` and `exit/` (on entering and on exiting the state) | `heater_on()` \[turn the oven on\], `set_temperature(0)` \[set the temperature to 0°\], `internal_lamp_off()` \[turn the lamp off\] | In state diagrams, we most often meet actions performed on entering and on exiting a state. |
 
 Now, looking at the diagram with fresh eyes, let's reconstruct how the whole microwave
-works. The initial state is `Heating`; right after entering it, the state machine goes to
-the `Grilling` state. If the door is opened and the corresponding event occurs, the
+works. The initial state is "`Heating`"; right after entering it, the state machine goes to
+the "`Grilling`" state. If the door is opened and the corresponding event occurs, the
 heater is turned off for safety.
 
-Note that the `Grilling` and `Baking` states are inside the `Heating` state; this is
-called a **state hierarchy**. It means that `Heating` is the parent state, and `Grilling`
-and `Baking` are its child states.
+Note that the "`Grilling`" and "`Baking`" states are inside the "`Heating`" state; this is
+called a **state hierarchy**. It means that "`Heating`" is the parent state, and "`Grilling`"
+and "`Baking`" are its child states.
 
 ### 2.4. Programming a traffic light
 
@@ -201,8 +201,8 @@ Below, we will look at a simpler version of the traffic light, without the inter
 
 #### Step 2. The state machine diagram
 
-From the system description, we can identify two big states — `Day` and `Night`. The `Day`
-state is divided into three more states by the LED colors — `Red`, `Yellow`, and `Green`.
+From the system description, we can identify two big states — "`Day`" and "`Night`". The "`Day`"
+state is divided into three more states by the LED colors — "`Red`", "`Yellow`", and "`Green`".
 The simplest trigger of transition between day and night can be a button press. Drawing all of
 this on paper, we get the following diagram:
 
@@ -220,9 +220,9 @@ special order of relations between the elements of a system in which **lower lev
 subordinate to higher ones**.
 
 For state machines, hierarchy plays an important role — it makes it possible to implement
-**generalized behavior**. For example, it lets the program go to the `Night` state on the
-`BUTTON_PRESSED` trigger no matter which of the child states of `Day` — `Red`, `Yellow`, or
-`Green` — the program was in before. If we decided to draw the diagram without hierarchy, we
+**generalized behavior**. For example, it lets the program go to the "`Night`" state on the
+`BUTTON_PRESSED` trigger no matter which of the child states of "`Day`" — "`Red`", "`Yellow`", or
+"`Green`" — the program was in before. If we decided to draw the diagram without hierarchy, we
 would have to draw an extra transition from each of the day states, which would clutter
 the diagram a lot:
 
@@ -289,7 +289,7 @@ Then create the following program:
 
 | **State** | **Explanation** |
 |----|:---|
-| "Day mode" | In the initial `Day mode` state, the program transitions sequentially between the following child states:<br>• the red LED lit<br>• the red and yellow LEDs lit<br>• the green LED lit<br>• the yellow LED lit. On exit, we stop the timer. |
+| "Day mode" | In the initial "`Day mode`" state, the program transitions sequentially between the following child states:<br>• the red LED lit<br>• the red and yellow LEDs lit<br>• the green LED lit<br>• the yellow LED lit. On exit, we stop the timer. |
 
 The state machine for the day mode:
 
@@ -297,7 +297,7 @@ The state machine for the day mode:
 
 | **State** | **Explanation** |
 |----|----|
-| "Night mode" | If the button was pressed, we go to the `Night mode` state, which has two child states:<br>• the yellow LED lit<br>• the LED turned off<br>The transition between them happens on the `Timer.Timeout` (*Таймер.Тайм-аут*) trigger. On exit, we stop the timer. <br>Note that we already built a similar program in the previous lesson.|
+| "Night mode" | If the button was pressed, we go to the "`Night mode`" state, which has two child states:<br>• the yellow LED lit<br>• the LED turned off<br>The transition between them happens on the `Timer.Timeout` (*Таймер.Тайм-аут*) trigger. On exit, we stop the timer. <br>Note that we already built a similar program in the previous lesson.|
 
 The state machine for the night mode:
 
