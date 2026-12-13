@@ -292,7 +292,7 @@ Let us look at a task on using a relay to control watering.
 
 First try to draw the diagram yourself, and only then look at our solution.
 
-The most logical and simple solution seems to be two states, "On" and "Off", on entry to
+The most logical and simple solution seems to be two states, "`On`" and "`Off`", on entry to
 which the pump is switched on and off, respectively. However, we can send such a signal
 directly only if we have a special high-level "Pump" component. Imagine that we have no
 such component — how then can we start the pump using a relay?
@@ -492,12 +492,12 @@ necessary components to the program:
 
 The simplest version of the program has two states:
 
-- `Off`: on entry, the `RelayPin` component performs the `Set low voltage` (*В низкое
+- "`Off`": on entry, the "`RelayPin`" component performs the "`Set low voltage`" (*В низкое
   напряжение*) action;
-- `On`: on entry, the `RelayPin` component performs the `Set high voltage` (*В высокое
+- "`On`": on entry, the "`RelayPin`" component performs the "`Set high voltage`" (*В высокое
   напряжение*) action.
 
-The transition from `Off` to `On` happens when the button is pressed and held, and the
+The transition from "`Off`" to "`On`" happens when the button is pressed and held, and the
 transition back happens when it is released.
 
 The resulting diagram in Cyberiada IDE:
@@ -561,12 +561,12 @@ necessary components to the program:
 
 A simple version of the program has four states:
 
-- `Off`: on entry, the `PWM` component performs the `Set (0)` (*Установить (0)*) action;
-- `Dimmed`: on entry, the `PWM` component performs the `Set (51)` action;
-- `Medium`: on entry, the `PWM` component performs the `Set (153)` action;
-- `Brightest`: on entry, the `PWM` component performs the `Set (255)` action.
+- "`Off`": on entry, the "`PWM`" component performs the "`Set (0)`" (*Установить (0)*) action;
+- "`Dimmed`": on entry, the "`PWM`" component performs the "`Set (51)`" action;
+- "`Medium`": on entry, the "`PWM`" component performs the "`Set (153)`" action;
+- "`Brightest`": on entry, the "`PWM`" component performs the "`Set (255)`" action.
 
-The transitions between the states happen on the `Button.Click` (*Кнопка.Клик*) trigger.
+The transitions between the states happen on the "`Button.Click`" (*Кнопка.Клик*) trigger.
 
 The final diagram in Cyberiada IDE may look like this:
 
@@ -633,9 +633,9 @@ Since the Servo is a smart module, the program can be implemented in two ways:
 The servo angle can be set directly with the `Set angle` (*Установить угол*) command.
 Then the program will consist of three successive states:
 
-- `Tightly closed` — 0°;
+- "`Tightly closed`" — 0°;
 - `Open 45 degrees` — 45°;
-- `Fully open` — 180°.
+- "`Fully open`" — 180°.
 
 A version of the program that sets the angle in degrees:
 
@@ -671,3 +671,4 @@ thinking". We hope you will continue on this path with us or on your own. Good l
   design"](https://platform.kruzhok.org/tpost/axxie2oba1-osnovi-shemotehniki) (in Russian);
 - McDonald K. The History of the Relay: How the Computer Emerged from Radio, Telephone,
   and Telegraph. Moscow: DMK Press, 2022 (in Russian).
+
