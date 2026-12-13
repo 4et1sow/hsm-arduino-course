@@ -37,4 +37,4 @@ Documentation License (версия 1.3). Исходный код распрос
 
 * [Miro Samek's HSM for Embedded Systems](https://www.state-machine.com/)
 * [Открытый онлайн-курс «Программирование автономных систем»](https://www.lektorium.tv/programmirovanie-avtonomnyh-sistem)
-* [Программирование в Национальной киберфизической платформе «Берлога»](https://platform.kruzhok.org)
+* [Программирование в Национальной киберфизической платформе «Берлога»](https://platform.kruzhok.org/apiary-en)
