@@ -11,7 +11,7 @@ to exactly this kind of deeper introduction.
 
 ## Theoretical part
 
-If you want to dive into state machine programming and take the lesson online, you can
+To dive into state machine programming and take the lesson online, you can
 study just the theoretical part of the lesson.
 
 ### 3.1. HSM features
