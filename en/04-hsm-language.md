@@ -21,24 +21,24 @@ element of state machines.
 
 As a rule, we can easily see what our system *does*: it drives off, heats up, lights up, and
 so on. These actions are the result of executing **commands** of the device subsystems:
-`move to target`, `turn_oven_on`, `turn_lamp_on`. In development environments, actions are
+"`move to target`", "`turn_oven_on`", "`turn_lamp_on`". In development environments, actions are
 usually composite and can be built by the formula: module/component + command + parameter
 (if needed). For example, turning on an LED in the Cyberiada IDE is written like this:
-`LED.Turn on(red)` (*Светодиод.Зажечь(красный)*). And the action that disables a timer
-needs no parameter: `Timer.Disable` (*Таймер.Отключить*).
+"`LED.Turn on(red)`" (*Светодиод.Зажечь(красный)*). And the action that disables a timer
+needs no parameter: "`Timer.Disable`" (*Таймер.Отключить*).
 
 Most often, actions are placed at the **entry** and the **exit** of a state. *Entry actions*
 run when the state machine moves ***into*** this state. For example, in the diagram of a
 microwave oven with a grill, entering the "`Heating`" state turns on the heater
-(`heater_on()`), and entering "`Door open`" turns on the lamp (`internal_lamp_on()`). Note
-that these actions follow the slash of the special `entry/` mark.
+("`heater_on()`"), and entering "`Door open`" turns on the lamp ("`internal_lamp_on()`"). Note
+that these actions follow the slash of the special "`entry/`" mark.
 
 ![Microwave with a grill](diagrams/2/microwave.svg)
 
 *Exit actions* are triggered when the current state is ***replaced*** by another one
 because of an event. For example, on exit from "`Grilling`" the grilling timer is disarmed
-(`disarm_time_event()`), and on exit from "`Baking`" the temperature is set to 0 °C
-(`set_temperature(0)`). These actions follow the `exit/` mark.
+("`disarm_time_event()`"), and on exit from "`Baking`" the temperature is set to 0 °C
+("`set_temperature(0)`"). These actions follow the "`exit/`" mark.
 
 Note that in state machine diagrams **entry and exit are not events**, but special
 technical notations that let us perform actions when the states switch. An entry or exit
@@ -66,7 +66,7 @@ point of view of state management: we finish all the actions in the old state so
 new one we can perform completely new commands.
 
 There is even a third way to structure this diagram, where the lamp is turned off not inside
-the states, but on the transition after the `ButtonOFF` trigger.
+the states, but on the transition after the "`ButtonOFF`" trigger.
 
 ![Lamp diagram 3](diagrams/4/lamp-3.svg)
 
@@ -94,8 +94,8 @@ monitoring the light level.
 
 ![Lamp diagram 4](diagrams/4/lamp-4.svg)
 
-To do this, the transition between the states will happen on the `TIMER_30MIN` trigger with
-the guard conditions `light_level > 30%` and `light_level < 30%`. This means that every 30
+To do this, the transition between the states will happen on the "`TIMER_30MIN`" trigger with
+the guard conditions "`light_level > 30%`" and "`light_level < 30%`". This means that every 30
 minutes the system checks the outside light level. When it rises above 30% (day comes), the
 lighthouse turns off, and when it drops below (night comes), the lighthouse turns on. If the
 threshold value is not reached, the transition will not happen: the event will be ignored.
@@ -114,8 +114,8 @@ pseudostate.
 
 ![Lighthouse diagram](diagrams/4/lighthouse.svg)
 
-If there is a storm warning at sea (the `wind_force>=7` condition), the machine moves to the
-"`Shining::Unsafe`" state and the red light turns on. Otherwise (the `else` condition), the
+If there is a storm warning at sea (the "`wind_force>=7`" condition), the machine moves to the
+"`Shining::Unsafe`" state and the red light turns on. Otherwise (the "`else`" condition), the
 white light turns on.
 
 #### Initial and final states
