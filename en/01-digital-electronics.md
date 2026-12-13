@@ -11,7 +11,7 @@ programming, controlling such devices is much easier than it may seem.
 
 ## Theoretical part
 
-If you want to get familiar with controller programming and complete the lessons online, you can study only the theoretical part of the lesson.
+To get familiar with controller programming and complete the lessons online, you can study only the theoretical part of the lesson.
 
 ### 1.1. The invisible helper
 
