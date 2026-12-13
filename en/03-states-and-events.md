@@ -80,16 +80,16 @@ out in this state.
 > **Question:** Look carefully at the diagram of the robot vacuum cleaner and name all the
 > states in the program.
 
-This program has four states — `Searching for debris`, `Cleaning up debris`, `Approach`, and
-`Cleaning`. Moreover, it also shows a state hierarchy — `Cleaning up debris` contains two
-child states, `Approach` and `Cleaning`.
+This program has four states — "`Searching for debris`", "`Cleaning up debris`", "`Approach`", and
+"`Cleaning`". Moreover, it also shows a state hierarchy — "`Cleaning up debris`" contains two
+child states, "`Approach`" and "`Cleaning`".
 
 Let's reconstruct how the whole robot vacuum cleaner works. The program starts in the
-`Searching for debris` state, where the robot activates its sensor and looks for the
+"`Searching for debris`" state, where the robot activates its sensor and looks for the
 debris nearest to it. When debris is found (the `Sensor.TargetAcquired` trigger), the
-program goes to the `Approach` state, in which the robot moves toward the detected target.
+program goes to the "`Approach`" state, in which the robot moves toward the detected target.
 As soon as the robot is close enough to the debris to pick it up, the
-`Vacuum.TargetInRange` trigger is raised, and the program goes to the `Cleaning` state,
+`Vacuum.TargetInRange` trigger is raised, and the program goes to the "`Cleaning`" state,
 where the debris is cleaned up. As soon as the debris is removed, the program returns to
 where it started.
 
@@ -104,19 +104,19 @@ state at each level of the hierarchy.**
 >
 > Four key states can be identified in the robot's behavior:
 >
-> - `Waiting` — until the Hare opened the box, the robot did nothing. This is a very
+> - "`Waiting`" — until the Hare opened the box, the robot did nothing. This is a very
 >   common state in many household devices — waiting for an interaction to start.
-> - `Handing over control` — a short state in which the robot handed the remote control
+> - "`Handing over control`" — a short state in which the robot handed the remote control
 >   over to the Hare.
-> - `Dancing` — the robot went into this state twice: when the Hare pressed the button for
+> - "`Dancing`" — the robot went into this state twice: when the Hare pressed the button for
 >   the first time and after it defeated the Wolf's robot.
-> - `Fighting` — the state of the sword fight with the Wolf and his robot.
+> - "`Fighting`" — the state of the sword fight with the Wolf and his robot.
 >
 > If we draw them as a diagram, we get the following program:
 >
 > ![Red robot diagram](diagrams/3/red-robot.svg)
 >
-> Note that the `Waiting` state is empty: nothing happens in it — adding commands is not
+> Note that the "`Waiting`" state is empty: nothing happens in it — adding commands is not
 > required. In the other states, though, you can describe the commands in more detail if
 > you like — for example, split the `dance` command into `jump left` and `jump
 > right`. However, it is important to note that these are separate commands: there is no
@@ -153,7 +153,7 @@ state the program goes when the event occurs.
 As an example, let's go back to the diagram of the robot vacuum cleaner. All transitions
 in this program are external — they are drawn as arrows and lead to a change of state. For
 example, the transition on the `Sensor.TargetAcquired` trigger changes the state from
-`Searching for debris` to `Approach`.
+"`Searching for debris`" to "`Approach`".
 
 ![Diagram for the robot vacuum cleaner](diagrams/3/simple-hoover-sm.svg)
 
@@ -162,7 +162,7 @@ example, the transition on the `Sensor.TargetAcquired` trigger changes the state
 Internal transitions, in turn, make it possible to perform actions without changing the
 current state. For example, when you need to change the color of the bulb in a smart lamp,
 it is inconvenient to create a separate state. It is sensible to put the color change into
-the `On` state as an internal transition on the `ColorSwitchChanged` trigger.
+the "`On`" state as an internal transition on the `ColorSwitchChanged` trigger.
 
 An example of a smart lamp:
 
@@ -200,7 +200,7 @@ if any, can be given in parentheses.
 > - are phrased as completed actions (answer the question "What has been done?")
 >
 > 2.  Look at the diagram of a dog's walk. Add the *external* events missing on the
->     transitions. Guess which *internal* events could be inside the `Walking` state and
+>     transitions. Guess which *internal* events could be inside the "`Walking`" state and
 >     what actions they would lead to.
 >
 > ![Final state for the walk](images/dog-final-state.png)
@@ -247,20 +247,20 @@ understand which color each of them shows at every moment.
 
 A state machine diagram shows this clearly:
 
-- `No pedestrians`: green for cars, red for pedestrians.
-- `Pedestrian waiting`: for cars, green blinks and then yellow comes on; red for
+- "`No pedestrians`": green for cars, red for pedestrians.
+- "`Pedestrian waiting`": for cars, green blinks and then yellow comes on; red for
   pedestrians.
-- `Pedestrian may cross`: red for cars, green for pedestrians.
+- "`Pedestrian may cross`": red for cars, green for pedestrians.
 
 We can suggest the following state machine diagram:
 
 ![State machine diagram for a simple traffic light](diagrams/3/semaphore-crossing.svg)
 
 Note that this diagram uses a state hierarchy. When a pedestrian comes up and presses the
-button, the program goes to the `Pedestrian waiting` state. This state contains two
-more — `Green blinking` and `Yellow`. The program stays in each of the child states for
+button, the program goes to the "`Pedestrian waiting`" state. This state contains two
+more — "`Green blinking`" and "`Yellow`". The program stays in each of the child states for
 3 seconds, until the timer fires. On exiting the state, the timer is stopped. The
-`Pedestrian waiting` state also has its own initial pseudostate. It is needed so that on
+"`Pedestrian waiting`" state also has its own initial pseudostate. It is needed so that on
 entering the state it is clear which child state to start the execution from.
 
 In the proposed simple logic of the pedestrian crossing, the traffic light for cars will
@@ -332,9 +332,9 @@ Then create the following program:
 
 | **State** | **Explanation** |
 |----|:---|
-| `No pedestrians` | Cars always get green, pedestrians get red (on entry, we turn on the corresponding LEDs).<br>The transition to the next state happens on the `PedestrianButton.Click` (*КнопкаПешехода.Клик*) trigger |
-| `Pedestrian waiting` | Consists of two child states:<br>• `Green blinking`: on entry, the green (car) LED blinks and the timer is started for 3 seconds; on exit, we turn the LED off.<br>• `Yellow`: on entry, we turn on the yellow (car) LED; on exit, we turn it off.<br>The transition to the next state happens on the `Timer.Timeout` (*Таймер.Тайм-аут*) trigger (because timers are periodic — they fire once per the set interval unless they are stopped).<br>On exiting the state, we turn off the red (pedestrian) LED and reset the timer. |
-| `Pedestrian may cross` | Cars get red, pedestrians get green. In addition, we start the timer for 20 seconds. On exit, we turn off the lit colors and stop the timer. <br>The transition to the initial state happens on the `Timer.Timeout` trigger |
+| "`No pedestrians`" | Cars always get green, pedestrians get red (on entry, we turn on the corresponding LEDs).<br>The transition to the next state happens on the `PedestrianButton.Click` (*КнопкаПешехода.Клик*) trigger |
+| "`Pedestrian waiting`" | Consists of two child states:<br>• "`Green blinking`": on entry, the green (car) LED blinks and the timer is started for 3 seconds; on exit, we turn the LED off.<br>• "`Yellow`": on entry, we turn on the yellow (car) LED; on exit, we turn it off.<br>The transition to the next state happens on the `Timer.Timeout` (*Таймер.Тайм-аут*) trigger (because timers are periodic — they fire once per the set interval unless they are stopped).<br>On exiting the state, we turn off the red (pedestrian) LED and reset the timer. |
+| "`Pedestrian may cross`" | Cars get red, pedestrians get green. In addition, we start the timer for 20 seconds. On exit, we turn off the lit colors and stop the timer. <br>The transition to the initial state happens on the `Timer.Timeout` trigger |
 
 ## Summing up
 
