@@ -29,15 +29,15 @@ needs no parameter: `Timer.Disable` (*Таймер.Отключить*).
 
 Most often, actions are placed at the **entry** and the **exit** of a state. *Entry actions*
 run when the state machine moves ***into*** this state. For example, in the diagram of a
-microwave oven with a grill, entering the `Heating` state turns on the heater
-(`heater_on()`), and entering `Door_open` turns on the lamp (`internal_lamp_on()`). Note
+microwave oven with a grill, entering the "`Heating`" state turns on the heater
+(`heater_on()`), and entering "`Door open`" turns on the lamp (`internal_lamp_on()`). Note
 that these actions follow the slash of the special `entry/` mark.
 
 ![Microwave with a grill](diagrams/2/microwave.svg)
 
 *Exit actions* are triggered when the current state is ***replaced*** by another one
-because of an event. For example, on exit from "Grilling" the grilling timer is disarmed
-(`disarm_time_event()`), and on exit from "Baking" the temperature is set to 0 °C
+because of an event. For example, on exit from "`Grilling`" the grilling timer is disarmed
+(`disarm_time_event()`), and on exit from "`Baking`" the temperature is set to 0 °C
 (`set_temperature(0)`). These actions follow the `exit/` mark.
 
 Note that in state machine diagrams **entry and exit are not events**, but special
@@ -52,16 +52,16 @@ this using the simplest diagram of a lighthouse.
 
 ![Lamp diagram](diagrams/4/lamp-1.svg)
 
-The lighthouse has two basic states: `Shining`, when it is night and ships need the light to
-find their way, and `Daytime break`, when the lighthouse light cannot be seen because of the
+The lighthouse has two basic states: "`Shining`", when it is night and ships need the light to
+find their way, and "`Daytime break`", when the lighthouse light cannot be seen because of the
 sun, so it makes sense to turn it off. This program is similar to the smart lamp from the
 previous lesson: the actions that turn the lamp on and off are performed inside the
 corresponding states. However, this program can be built in a different way too:
 
 ![Lamp diagram 2](diagrams/4/lamp-2.svg)
 
-In the second case, the lamp is turned off on exit from the `Shining` state, and the
-`Daytime break` state stays empty. This organization of the program is very logical from the
+In the second case, the lamp is turned off on exit from the "`Shining`" state, and the
+"`Daytime break`" state stays empty. This organization of the program is very logical from the
 point of view of state management: we finish all the actions in the old state so that in the
 new one we can perform completely new commands.
 
@@ -115,7 +115,7 @@ pseudostate.
 ![Lighthouse diagram](diagrams/4/lighthouse.svg)
 
 If there is a storm warning at sea (the `wind_force>=7` condition), the machine moves to the
-`Shining::Unsafe` state and the red light turns on. Otherwise (the `else` condition), the
+"`Shining::Unsafe`" state and the red light turns on. Otherwise (the `else` condition), the
 white light turns on.
 
 #### Initial and final states
@@ -130,7 +130,7 @@ without it, the program simply will not start.
 
 It is useful to set the initial state not only at the beginning of the program, but also
 inside every parent state: this makes the transitions simpler. In the last lighthouse
-diagram, the `Shining` state has an initial pseudostate: this lets the transition lead to the
+diagram, the "`Shining`" state has an initial pseudostate: this lets the transition lead to the
 state without pointing to a specific child state and still keeps the program correct.
 
 A state machine may also have a *final state*, although in practice it is not always added.
@@ -196,15 +196,15 @@ A short commentary on the diagram:
 
 | **State** | **How it works** |
 |----|----|
-| `Waiting for start` | An empty state for waiting. As soon as the start button is pressed, the 3-minute timer starts and the machine moves to the next state, `Game`. |
-| `Game` | The parent state that contains three child states: `Waiting for capture`, `Reds`, and `Greens`.<br>When the game session time is over, the machine moves to the choice pseudostate in the `Results` state. |
-| `Waiting for capture` | The game starts in this state, because neither team holds the flag yet.<br>The transition out of the state occurs if one of the teams presses its button for the first time. |
-| `Reds` | On entry to the state, the red lamp turns on. Once a second, the red counter is updated by adding one.<br>The transition out of the state occurs if the green team presses its button. |
-| `Greens` | On entry to the state, the green lamp turns on and the red one turns off. Once a second, the green counter is updated by adding one.<br>The transition out of the state occurs if the red team presses its button. |
-| `Results` | The machine enters the state when the timer expires. The state contains a choice pseudostate that compares the counter values of the two teams. |
-| `Reds won` | If the red counter is greater than the green counter, the machine moves to this state. On entry, the red lamp blinks. |
-| `Greens won` | If the green counter is greater than the red counter, the machine moves to this state. On entry, the green lamp blinks. |
-| `Draw` | If the counter values are equal, the machine moves to this state, and both lamps blink. |
+| "`Waiting for start`" | An empty state for waiting. As soon as the start button is pressed, the 3-minute timer starts and the machine moves to the next state, "`Game`". |
+| "`Game`" | The parent state that contains three child states: "`Waiting for capture`", "`Reds`", and "`Greens`".<br>When the game session time is over, the machine moves to the choice pseudostate in the "`Results`" state. |
+| "`Waiting for capture`" | The game starts in this state, because neither team holds the flag yet.<br>The transition out of the state occurs if one of the teams presses its button for the first time. |
+| "`Reds`" | On entry to the state, the red lamp turns on. Once a second, the red counter is updated by adding one.<br>The transition out of the state occurs if the green team presses its button. |
+| "`Greens`" | On entry to the state, the green lamp turns on and the red one turns off. Once a second, the green counter is updated by adding one.<br>The transition out of the state occurs if the red team presses its button. |
+| "`Results`" | The machine enters the state when the timer expires. The state contains a choice pseudostate that compares the counter values of the two teams. |
+| "`Reds won`" | If the red counter is greater than the green counter, the machine moves to this state. On entry, the red lamp blinks. |
+| "`Greens won`" | If the green counter is greater than the red counter, the machine moves to this state. On entry, the green lamp blinks. |
+| "`Draw`" | If the counter values are equal, the machine moves to this state, and both lamps blink. |
 
 Note that this version of the diagram uses almost all the elements we have studied: states,
 internal and external events, actions, the initial pseudostate, guard conditions, the choice
