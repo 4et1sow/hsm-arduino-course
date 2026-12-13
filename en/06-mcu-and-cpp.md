@@ -47,21 +47,21 @@ memory and the RAM are connected to the processor separately.
 The ATmega328P controller has the following parameters that matter to an engineer or a
 programmer:
 
-- **processor word size** — 8 bits, i.e. the processor operates on 8-bit numbers (registers,
+- **Processor word size** — 8 bits, i.e. the processor operates on 8-bit numbers (registers,
   arithmetic operations), while AVR instructions are 16 bits long (some are 32 bits);
-- **clock frequency** — up to 20 MHz (16 MHz on the Arduino Uno board), that is, up to *20
+- **Clock frequency** — up to 20 MHz (16 MHz on the Arduino Uno board), that is, up to *20
   million* operations per second;
 - **RAM size** — 2 KB (2,048 bytes); that is how few memory cells are available to a running
   program (for its variables, etc.);
-- **flash memory size** — 32 KB (32,768 bytes); there is much more of this memory, and it
+- **Flash memory size** — 32 KB (32,768 bytes); there is much more of this memory, and it
   stores the uploaded program with its initial parameters and the Arduino bootloader itself;
-- **input/output ports** — 23 I/O lines are available for connecting external devices (20 of
+- **Input/output ports** — 23 I/O lines are available for connecting external devices (20 of
   them are brought out on the Arduino Uno);
-- **analog-to-digital converter** (ADC) — the controller has 6 inputs (in the Arduino Uno
+- **Analog-to-digital converter** (ADC) — the controller has 6 inputs (in the Arduino Uno
   version) where it converts the incoming analog signal (a continuously changing voltage)
   into a sequence of digital values; the converter resolution is 10 bits, i.e. the analog
   signal is turned into integers in the range from 0 to 1023;
-- **power supply** — the supported range is from 1.8 to 5.5 V; what matters to us is that on
+- **Power supply** — the supported range is from 1.8 to 5.5 V; what matters to us is that on
   the I/O ports we work with voltages up to 5 V, and a high signal (`HIGH`) at a digital port
   input/output is about 5 V.
 
@@ -96,8 +96,7 @@ machine codes:
 On the left is a sequence of machine instructions with operands, and on the right is their
 machine code in hexadecimal notation. In AVR most instructions take 2 bytes (some take 4
 bytes). By the way, if you want to learn assembly programming, we recommend the wonderful game
-["Human Resource Machine"](https://tomorrowcorporation.com/humanresourcemachine), available on
-Steam.
+["Human Resource Machine"](https://tomorrowcorporation.com/humanresourcemachine), available on Steam.
 
 Writing programs in assembly language is slow and hard. Every action in a program has to be broken
 down into elementary instructions such as `MOV` ("put a number into a memory cell"), `JMP`
