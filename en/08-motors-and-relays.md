@@ -630,11 +630,11 @@ Since the Servo is a smart module, the program can be implemented in two ways:
 
 ##### Setting the angle directly
 
-The servo angle can be set directly with the `Set angle` (*Установить угол*) command.
+The servo angle can be set directly with the "`Set angle`" (*Установить угол*) command.
 Then the program will consist of three successive states:
 
 - "`Tightly closed`" — 0°;
-- `Open 45 degrees` — 45°;
+- "`Open 45 degrees`" — 45°;
 - "`Fully open`" — 180°.
 
 A version of the program that sets the angle in degrees:
@@ -643,7 +643,7 @@ A version of the program that sets the angle in degrees:
 
 ##### Setting the angle with the pulse width
 
-The second option is to set the angle with the pulse width, using the `Set period`
+The second option is to set the angle with the pulse width, using the "`Set period`"
 (*Установить период*) command. The recommended values for 0 and 180 degrees given in the
 Cyberiada IDE documentation (*Документация*) are 544 and 2400 µs, respectively. All that
 remains is to calculate the pulse width needed for 45 degrees:
