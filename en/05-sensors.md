@@ -334,7 +334,7 @@ shift is called a **bitwise** shift.
 
 Below is the state machine of a shift register with a serial input. Note that the shift
 "arrows" fire simultaneously, not one after another. When the shift register is powered on
-(the "Entry" action), its cells get values from the internal physical configuration of the
+(the "`Entry`" action), its cells get values from the internal physical configuration of the
 register, which depends on many random factors, so do not expect the register pins to be
 zeros at the start.
 
