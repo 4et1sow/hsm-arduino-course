@@ -293,7 +293,7 @@ Then create the following program:
 
 The state machine for the day mode:
 
-![State machine for the traffic light: the Day state](images/semaphore-diagram-day_new.png)
+![State machine for the traffic light: the "Day mode" state](images/semaphore-diagram-day_new.png)
 
 | **State** | **Explanation** |
 |----|----|
