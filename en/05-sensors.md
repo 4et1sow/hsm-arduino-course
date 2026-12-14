@@ -82,7 +82,7 @@ clearly decides what time of day it is.
 <!-- Опять mode как режим -->
 For example, when the light level drops to 50% of normal, we will consider that dusk has
 fallen, and the system should transition to the night mode. Conversely, when the value rises
-above the threshold of 50% of normal, the system should transition to the "`Day`" mode.
+above the threshold of 50% of normal, the system should transition to the day mode.
 
 One of the simplest sensors for detecting the light level is the **photoresistor**. The main
 feature of a photoresistor is that its resistance changes with the ambient light: the darker
@@ -405,7 +405,7 @@ On entry to the "`Initialization`" state, add:
 - component "`Bit field`" — action "`Set`" (*Установить*) — value "1";
 - component "`Init done`" — action "`Call`" (*Вызов*).
 
-On the "`Call`" event of the "`Init done`" component, a transition to the next state is made.
+On the "`Call`" trigger of the "`Init done`" component, a transition to the next state is made.
 
 ##### Stage 2: Turning the LEDs off
 
@@ -425,7 +425,7 @@ On exit from the state, add:
 
 - component "`Long timer`" — action "`Disable`" (*Отключить*).
 
-On the "`Timeout`" event (*Тайм-аут*) of the "`Long timer`" component, with a guard condition
+On the "`Timeout`" trigger (*Тайм-аут*) of the "`Long timer`" component, with a guard condition
 on the voltage level of the digital input (equal to 1), a transition to the "`Filter on`"
 state is made.
 
@@ -445,10 +445,10 @@ On exit from the state, add:
 - component "`Long timer`" — action "`Disable`";
 - component "`Fast timer`" — action "`Disable`".
 
-On the "`Timeout`" event of the "`Fast timer`" component, with a guard on the voltage level of
+On the "`Timeout`" trigger of the "`Fast timer`" component, with a guard on the voltage level of
 the digital input (equal to zero), a transition back to the "`Off`" state is made.
 
-On the "`Timeout`" event of the "`Long timer`" component, a transition to the next state, "`On`",
+On the "`Timeout`" trigger of the "`Long timer`" component, a transition to the next state, "`On`",
 is made. Here the "`Fast timer`" watches for the release of the
 button: every 2 ms it checks whether the contacts have come apart. If they have, the
 program returns to the "`Off`" state.
@@ -491,13 +491,13 @@ On entry to the "`On`" state, add:
   "1" — we move on to the next LED;
 - component "`Bit field shifted`" — action "`Call`" (*Вызвать*).
 
-On the internal event "`Call`" of the "`Bit field shifted`" component, a guard condition with
+On the trigger "`Call`" of the "`Bit field shifted`" component, a guard condition with
 the "`Bit field`" component, the "`Result`" attribute, and the parameter "`>= 0b10000`" is
 checked. If it is true, the bit field returns to its initial value (parameter "1"), which
 corresponds to the first LED. If the condition is false, the bit sequence has not yet gone
 past the fourth LED in the chain.
 
-On the "`Timeout`" event of the "`Long timer`" component, a guard condition with the `Digital
+On the "`Timeout`" trigger of the "`Long timer`" component, a guard condition with the `Digital
 input` component, the "`Voltage`" attribute (*Напряжение*), and the parameter "0" is checked.
 If the condition is true, a transition to the next state is made. On exit, we disable the
 timer.
@@ -518,10 +518,10 @@ On exit from the state, add:
 - component "`Long timer`" — action "`Disable`";
 - component "`Fast timer`" — action "`Disable`".
 
-On the "`Timeout`" event of the "`Fast timer`" component, with a guard on the voltage level of
+On the "`Timeout`" trigger of the "`Fast timer`" component, with a guard on the voltage level of
 the digital input (equal to one), a transition back to the "`On`" state is made.
 
-On the "`Timeout`" event of the "`Long timer`" component, a transition to the next state, "`Off`",
+On the "`Timeout`" trigger of the "`Long timer`" component, a transition to the next state, "`Off`",
 is made.
 
 ##### Stage 6: Transition events (triggers)
@@ -530,7 +530,7 @@ Create the transition events (triggers):
 
 ![Diagram with the transitions](images/shiftreg-diagram-7.png)
 
-The transitions between the states are made on the "`Timeout`" event with guards on the
+The transitions between the states are made on the "`Timeout`" trigger with guards on the
 voltage level of the digital input.
 
 On the "`Off`" → "`On`" transition, the voltage must be equal to one ("`HIGH`"), and on the

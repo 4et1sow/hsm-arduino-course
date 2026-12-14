@@ -199,14 +199,14 @@ if any, can be given in parentheses.
 > - make sense (can the program really go to the right state on this event?)
 > - are phrased as completed actions (answer the question "What has been done?")
 >
-> 2.  Look at the diagram of a dog's walk. Add the *external* events missing on the
->     transitions. Guess which *internal* events could be inside the "`Walking`" state and
+> 2.  Look at the diagram of a dog's walk. Add the missing events on the
+>     external transitions. Guess which events could be inside the "`Walking`" state and
 >     what actions they would lead to.
 >
 > ![Final state for the walk](images/dog-final-state.png)
 >
 > The transitions between the states are clearly related to moving from place to place,
-> so the external events could be the following:
+> so the events on the external transitions could be the following:
 >
 > ![Final state for the walk with transitions](images/dog-transitions.png)
 >

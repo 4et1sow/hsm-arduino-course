@@ -82,7 +82,7 @@ interesting programs.
 
 #### Guard conditions
 
-Transitions can have **guard conditions**: a filter that lets the machine ignore events if
+Transitions can have **guard conditions**: a filter that lets the machine ignore triggers if
 the condition is not met. Conditions are written in square brackets after the event name.
 
 Guard conditions are handy in combination with regular timer events to perform actions when
@@ -98,7 +98,7 @@ To do this, the transition between the states will happen on the "`TIMER_30MIN`"
 the guard conditions "`light_level > 30%`" and "`light_level < 30%`". This means that every 30
 minutes the system checks the outside light level. When it rises above 30% (day comes), the
 lighthouse turns off, and when it drops below (night comes), the lighthouse turns on. If the
-threshold value is not reached, the transition will not happen: the event will be ignored.
+threshold value is not reached, the transition will not happen: the trigger will be ignored.
 
 #### Choice pseudostate
 
@@ -207,8 +207,8 @@ A short commentary on the diagram:
 | "`Draw`" | If the counter values are equal, the machine moves to this state, and both lamps blink. |
 
 Note that this version of the diagram uses almost all the elements we have studied: states,
-internal and external events, actions, the initial pseudostate, guard conditions, the choice
-pseudostate, and the state hierarchy.
+internal and external transitions, events and triggers, actions, the initial pseudostate, 
+guard conditions, the choice pseudostate, and the state hierarchy.
 
 In the practical part, we will build a complete winner detector device from this diagram.
 

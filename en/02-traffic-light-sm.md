@@ -152,7 +152,7 @@ a program in which every element has its own meaning:
 | **Element** | **What does it look like in the program?** | **Example in the program** | **Features** |
 |----|----|----|----|
 | States | Rectangles with rounded corners | "`Heating`", "`Grilling`", "`Baking`", "`Door open`" | States have names that describe the behavior of the system in that state.<br>Every state machine has an initial state — the one in which the execution of the state machine begins. The initial state is marked with an arrow coming from a filled circle. |
-| Events (triggers) | Placed on the transition arrows between states | "`OPEN_DOOR`", "`CLOSE_DOOR`", "`GRILL`", "`BAKE`" | A change in the system and the world around it that matters to the control program.<br>There are *triggers* — events hat lead to a change of state.<br>The direction of the arrow shows FROM which state TO which state the transition happens. |
+| Events (triggers) | Placed on the transition arrows between states | "`OPEN_DOOR`", "`CLOSE_DOOR`", "`GRILL`", "`BAKE`" | A change in the system and the world around it that matters to the control program.<br>There are *triggers* — events that lead to a change of state.<br>The direction of the arrow shows FROM which state TO which state the transition happens. |
 | Actions | Written inside states after the keywords `entry/` and `exit/` (on entering and on exiting the state) | "`heater_on()`" \[turn the oven on\], "`set_temperature(0)`" \[set the temperature to 0°\], "`internal_lamp_off()`" \[turn the lamp off\] | In state diagrams, we most often meet actions performed on entering and on exiting a state. |
 
 Now, looking at the diagram with fresh eyes, let's reconstruct how the whole microwave
@@ -277,7 +277,7 @@ digital diagram.
 Open the Cyberiada IDE editor and create a new file for the "Arduino UNO" platform. Add
 the necessary components to the program:
 
-- a Timer (*Таймер*) for the day state;
+- a Timer (*Таймер*) for the day mode;
 - a Timer for the night state;
 - a red LED (*Светодиод*) (do not forget to choose the pin the LED will be connected to);
 - a yellow LED (do not forget to choose the pin the LED will be connected to);
@@ -293,7 +293,7 @@ Then create the following program:
 
 The state machine for the day mode:
 
-![State machine for the traffic light: the "Day mode" state](images/semaphore-diagram-day_new.png)
+![State machine for the traffic light: the "`Day mode`" state](images/semaphore-diagram-day_new.png)
 
 | **State** | **Explanation** |
 |----|----|
@@ -301,7 +301,7 @@ The state machine for the day mode:
 
 The state machine for the night mode:
 
-![State machine for the traffic light: the Night state](images/semaphore-diagram-night_new.png)
+![State machine for the traffic light: the "`Night mode`" state](images/semaphore-diagram-night_new.png)
 
 The complete program will look like this:
 
